@@ -35,7 +35,14 @@ if [ -n "${ZAP_AUTH_USER:-}" ] && [ -n "${ZAP_AUTH_PASS:-}" ]; then
        --data-urlencode "password=$ZAP_AUTH_PASS" --data-urlencode '_csrf=')" '^302 .*/dashboard$'
 fi
 
-# --- Regresiones agregadas por los PR de remediacion (debajo de esta linea) ---
+# --- Regresiones agregadas por los PR de remediacion ---
+# Cada PR agrega su archivo en scripts/regresiones.d/ (se cargan en orden; usan esperar/estado/$B/$J)
+for extra in "$(dirname "$0")"/regresiones.d/*.sh; do
+  [ -f "$extra" ] || continue
+  echo "== $(basename "$extra")"
+  # shellcheck source=/dev/null
+  . "$extra"
+done
 
 echo "Regresiones: $total pruebas, $([ $fallas -eq 0 ] && echo 'todas pasan' || echo 'HAY FALLAS')"
 exit $fallas
