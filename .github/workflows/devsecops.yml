@@ -386,7 +386,13 @@ jobs:
           fail_action: true
           allow_issue_writing: false
           artifact_name: zap-baseline
-      # El escaneo ZAP AF autenticado (.zap/plan.yaml) se agrega aqui en el PR feat/dast-autenticado.
+      - name: GATE ZAP AF autenticado (exitStatus Medium + alertFilter; fail closed si no hay login)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reportes && chmod 777 reportes
+          docker run --rm --network nodegoat_web --user root --shm-size=2g \
+            -v "$GITHUB_WORKSPACE:/zap/wrk:rw" -e ZAP_AUTH_USER -e ZAP_AUTH_PASS \
+            "$IMG_ZAP" zap.sh -cmd -autorun /zap/wrk/.zap/plan.yaml
       - name: GATE secretos fuera de los logs de la app (CWE-532)
         if: ${{ !cancelled() }}
         run: |
