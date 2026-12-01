@@ -14,7 +14,18 @@ const marked = require("marked");
 //const nosniff = require('dont-sniff-mimetype');
 const app = express(); // Web framework to handle routing requests
 const routes = require("./app/routes");
-const { port, db, cookieSecret } = require("./config/config"); // Application config properties
+const { port, db } = require("./config/config"); // Application config properties
+let { cookieSecret } = require("./config/config");
+
+// Fail closed: en produccion el secreto de sesion es obligatorio y viene del entorno (ASVS V13.3)
+if (!cookieSecret) {
+    if (process.env.NODE_ENV === "production") {
+        console.error("Falta SESSION_SECRET: la aplicacion no arranca sin secreto de sesion");
+        process.exit(1);
+    }
+    cookieSecret = require("crypto").randomBytes(32).toString("hex");
+    console.warn("SESSION_SECRET no definido: se usa uno aleatorio solo para desarrollo");
+}
 /*
 // Fix for A6-Sensitive Data Exposure
 // Load keys for establishing secure HTTPS connection

@@ -9,7 +9,15 @@ const envConf = require(path.resolve(__dirname + "/../config/env/" + finalEnv.to
 
 const config = { ...allConf, ...envConf };
 
+// No registrar secretos en los logs (CWE-532): se imprime la configuracion con los secretos redactados
+const SECRETOS = ["cookieSecret", "cryptoKey"];
+const visible = { ...config };
+for (const k of SECRETOS) {
+    if (visible[k]) {
+        visible[k] = "[REDACTADO]";
+    }
+}
 console.log(`Current Config:`);
-console.log(util.inspect(config, false, null));
+console.log(util.inspect(visible, false, null));
 
 module.exports = config;
