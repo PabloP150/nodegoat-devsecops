@@ -1,0 +1,2042 @@
+<?xml version="1.0"?>
+<OWASPZAPReport programName="ZAP" version="2.17.1" generated="Tue, 1 Dec 2026 16:31:13" created="2026-12-01T16:31:13.886388293Z">
+	
+		<site name="http://localhost:4000" host="localhost" port="4000" ssl="false">
+			<alerts>
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-13</alertRef>
+						<alert>CSP: Failure to Define Directive with No Fallback</alert>
+						<name>CSP: Failure to Define Directive with No Fallback</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medium (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;The Content Security Policy fails to define one of the directives that has no fallback. Missing/excluding them is the same as allowing anything.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/robots.txt</uri>
+									<nodeName>http://localhost:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;none&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/sitemap.xml</uri>
+									<nodeName>http://localhost:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;none&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>6</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-6</alertRef>
+						<alert>CSP: style-src unsafe-inline</alert>
+						<name>CSP: style-src unsafe-inline</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medium (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page &#x2014; covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000</uri>
+									<nodeName>http://localhost:4000</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;;base-uri &apos;self&apos;;font-src &apos;self&apos;;form-action &apos;self&apos;;frame-ancestors &apos;none&apos;;img-src &apos;self&apos; data:;object-src &apos;none&apos;;script-src &apos;self&apos;;script-src-attr &apos;none&apos;;style-src &apos;self&apos; &apos;unsafe-inline&apos;;frame-src https://www.youtube.com</evidence>
+									<otherinfo>style-src includes unsafe-inline.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/login</uri>
+									<nodeName>http://localhost:4000/login</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;;base-uri &apos;self&apos;;font-src &apos;self&apos;;form-action &apos;self&apos;;frame-ancestors &apos;none&apos;;img-src &apos;self&apos; data:;object-src &apos;none&apos;;script-src &apos;self&apos;;script-src-attr &apos;none&apos;;style-src &apos;self&apos; &apos;unsafe-inline&apos;;frame-src https://www.youtube.com</evidence>
+									<otherinfo>style-src includes unsafe-inline.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/signup</uri>
+									<nodeName>http://localhost:4000/signup</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;;base-uri &apos;self&apos;;font-src &apos;self&apos;;form-action &apos;self&apos;;frame-ancestors &apos;none&apos;;img-src &apos;self&apos; data:;object-src &apos;none&apos;;script-src &apos;self&apos;;script-src-attr &apos;none&apos;;style-src &apos;self&apos; &apos;unsafe-inline&apos;;frame-src https://www.youtube.com</evidence>
+									<otherinfo>style-src includes unsafe-inline.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;;base-uri &apos;self&apos;;font-src &apos;self&apos;;form-action &apos;self&apos;;frame-ancestors &apos;none&apos;;img-src &apos;self&apos; data:;object-src &apos;none&apos;;script-src &apos;self&apos;;script-src-attr &apos;none&apos;;style-src &apos;self&apos; &apos;unsafe-inline&apos;;frame-src https://www.youtube.com</evidence>
+									<otherinfo>style-src includes unsafe-inline.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a2</uri>
+									<nodeName>http://localhost:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;;base-uri &apos;self&apos;;font-src &apos;self&apos;;form-action &apos;self&apos;;frame-ancestors &apos;none&apos;;img-src &apos;self&apos; data:;object-src &apos;none&apos;;script-src &apos;self&apos;;script-src-attr &apos;none&apos;;style-src &apos;self&apos; &apos;unsafe-inline&apos;;frame-src https://www.youtube.com</evidence>
+									<otherinfo>style-src includes unsafe-inline.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;style-src includes unsafe-inline.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10099</pluginid>
+						<alertRef>10099</alertRef>
+						<alert>Source Code Disclosure - SQL</alert>
+						<name>Source Code Disclosure - SQL</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Application Source Code was disclosed by the web server. - SQL&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>SELECT * FROM accounts WHERE username </evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a1</uri>
+									<nodeName>http://localhost:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>SELECT * FROM accounts WHERE username </evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that application Source Code is not available with alternative extensions, and ensure that source code is not present within other files or data deployed to the web server, or served by the web server.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://nhimg.org/twitter-breach&lt;/p&gt;</reference>
+						<cweid>540</cweid>
+						<wascid>13</wascid>
+						<sourceid>29</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10003</pluginid>
+						<alertRef>10003</alertRef>
+						<alert>Vulnerable JS Library</alert>
+						<name>Vulnerable JS Library</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The identified library appears to be vulnerable.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/vendor/bootstrap/bootstrap.js</uri>
+									<nodeName>http://localhost:4000/vendor/bootstrap/bootstrap.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>* Bootstrap v3.4.1</evidence>
+									<otherinfo>The identified library bootstrap, version 3.4.1 is vulnerable.
+CVE-2025-1647
+CVE-2024-6485
+https://nvd.nist.gov/vuln/detail/CVE-2024-6485
+https://www.herodevs.com/vulnerability-directory/cve-2024-6485
+https://github.com/advisories/GHSA-vxmc-5x29-h64v
+https://www.herodevs.com/vulnerability-directory/cve-2025-1647
+https://github.com/twbs/bootstrap
+https://github.com/twbs/bootstrap/issues/20631
+https://lists.debian.org/debian-lts-announce/2025/06/msg00001.html
+</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Upgrade to the latest version of the affected library.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The identified library bootstrap, version 3.4.1 is vulnerable.&lt;/p&gt;&lt;p&gt;CVE-2025-1647&lt;/p&gt;&lt;p&gt;CVE-2024-6485&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2024-6485&lt;/p&gt;&lt;p&gt;https://www.herodevs.com/vulnerability-directory/cve-2024-6485&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-vxmc-5x29-h64v&lt;/p&gt;&lt;p&gt;https://www.herodevs.com/vulnerability-directory/cve-2025-1647&lt;/p&gt;&lt;p&gt;https://github.com/twbs/bootstrap&lt;/p&gt;&lt;p&gt;https://github.com/twbs/bootstrap/issues/20631&lt;/p&gt;&lt;p&gt;https://lists.debian.org/debian-lts-announce/2025/06/msg00001.html&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/&lt;/p&gt;</reference>
+						<cweid>1395</cweid>
+						<wascid>-1</wascid>
+						<sourceid>30</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90004</pluginid>
+						<alertRef>90004-2</alertRef>
+						<alert>Cross-Origin-Embedder-Policy Header Missing or Invalid</alert>
+						<name>Cross-Origin-Embedder-Policy Header Missing or Invalid</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don&apos;t explicitly grant the document permission (using CORP or CORS).&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000</uri>
+									<nodeName>http://localhost:4000</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/login</uri>
+									<nodeName>http://localhost:4000/login</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/signup</uri>
+									<nodeName>http://localhost:4000/signup</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a2</uri>
+									<nodeName>http://localhost:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to &apos;require-corp&apos; for documents.&lt;/p&gt;&lt;p&gt;If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>14</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10110</pluginid>
+						<alertRef>10110</alertRef>
+						<alert>Dangerous JS Functions</alert>
+						<name>Dangerous JS Functions</name>
+						<riskcode>1</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Low (Low)</riskdesc>
+						<confidencedesc>Low</confidencedesc>
+						<desc>&lt;p&gt;A dangerous JS function seems to be in use that would leave the site vulnerable.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>eval(</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a1</uri>
+									<nodeName>http://localhost:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>eval(</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;See the references for security advice on the use of these functions.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://v17.angular.io/guide/security&lt;/p&gt;</reference>
+						<cweid>749</cweid>
+						<wascid>-1</wascid>
+						<sourceid>29</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10096</pluginid>
+						<alertRef>10096</alertRef>
+						<alert>Timestamp Disclosure - Unix</alert>
+						<name>Timestamp Disclosure - Unix</name>
+						<riskcode>1</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Low (Low)</riskdesc>
+						<confidencedesc>Low</confidencedesc>
+						<desc>&lt;p&gt;A timestamp was disclosed by the application/web server. - Unix&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/research?symbol=ZAP</uri>
+									<nodeName>http://localhost:4000/research (symbol)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1796142668</evidence>
+									<otherinfo>1796142668, which evaluates to: 2026-12-01 16:31:08.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;1796142668, which evaluates to: 2026-12-01 16:31:08.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/200.html&lt;/p&gt;</reference>
+						<cweid>497</cweid>
+						<wascid>13</wascid>
+						<sourceid>142</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10111</pluginid>
+						<alertRef>10111</alertRef>
+						<alert>Authentication Request Identified</alert>
+						<name>Authentication Request Identified</name>
+						<riskcode>0</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Informational (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;The given request has been identified as an authentication request. The &apos;Other Info&apos; field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to &quot;Auto-Detect&quot; then this rule will change the authentication to match the request identified.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/login</uri>
+									<nodeName>http://localhost:4000/login ()(_csrf,password,userName)</nodeName>
+									<method>POST</method>
+									<param>userName</param>
+									<attack></attack>
+									<evidence>password</evidence>
+									<otherinfo>userParam=userName
+userValue=ZAP
+passwordParam=password
+referer=http://localhost:4000/login
+csrfToken=_csrf</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;This is an informational alert rather than a vulnerability and so there is nothing to fix.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;userParam=userName&lt;/p&gt;&lt;p&gt;userValue=ZAP&lt;/p&gt;&lt;p&gt;passwordParam=password&lt;/p&gt;&lt;p&gt;referer=http://localhost:4000/login&lt;/p&gt;&lt;p&gt;csrfToken=_csrf&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>80</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10027</pluginid>
+						<alertRef>10027</alertRef>
+						<alert>Information Disclosure - Suspicious Comments</alert>
+						<name>Information Disclosure - Suspicious Comments</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response appears to contain suspicious comments which may help an attacker.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/profile</uri>
+									<nodeName>http://localhost:4000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- @FIXME use a properly esca</evidence>
+									<otherinfo>The following pattern was used: \bFIXME\b and was detected in likely comment: &quot;&lt;!-- @FIXME use a properly escaped variable that matches the URL context, for example
+                    refer to a firstNameSa&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence> Step 2: Encode the user input that will be </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;// - Step 2: Encode the user input that will be logged in the correct context&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- DB Injection --&gt;</evidence>
+									<otherinfo>The following pattern was used: \bDB\b and was detected in likely comment: &quot;&lt;!-- DB Injection --&gt;&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>gin -X POST --data &apos;userName=vyva%0aError: alex </evidence>
+									<otherinfo>The following pattern was used: \bUSERNAME\b and was detected in likely comment: &quot;//localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=[REDACTADO]&amp;_cs&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a1</uri>
+									<nodeName>http://localhost:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence> Step 2: Encode the user input that will be </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;// - Step 2: Encode the user input that will be logged in the correct context&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a1</uri>
+									<nodeName>http://localhost:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- DB Injection --&gt;</evidence>
+									<otherinfo>The following pattern was used: \bDB\b and was detected in likely comment: &quot;&lt;!-- DB Injection --&gt;&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a1</uri>
+									<nodeName>http://localhost:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>gin -X POST --data &apos;userName=vyva%0aError: alex </evidence>
+									<otherinfo>The following pattern was used: \bUSERNAME\b and was detected in likely comment: &quot;//localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=[REDACTADO]&amp;_cs&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a2</uri>
+									<nodeName>http://localhost:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>// Create user document</evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected 2 times, the first in likely comment: &quot;// Create user document&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a2</uri>
+									<nodeName>http://localhost:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>//received from request param</evidence>
+									<otherinfo>The following pattern was used: \bFROM\b and was detected in likely comment: &quot;//received from request param&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a5</uri>
+									<nodeName>http://localhost:4000/tutorial/a5</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>r iframe to protect from clickjacking</evidence>
+									<otherinfo>The following pattern was used: \bFROM\b and was detected 4 times, the first in likely comment: &quot;// Prevent opening page in frame or iframe to protect from clickjacking&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a7</uri>
+									<nodeName>http://localhost:4000/tutorial/a7</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>o check if user has admin rights</evidence>
+									<otherinfo>The following pattern was used: \bADMIN\b and was detected in likely comment: &quot;//Middleware to check if user has admin rights&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/profile</uri>
+									<nodeName>http://localhost:4000/profile ()(_csrf,address,bankAcc,bankRouting,dob,firstName,lastName,ssn,website)</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- @FIXME use a properly esca</evidence>
+									<otherinfo>The following pattern was used: \bFIXME\b and was detected in likely comment: &quot;&lt;!-- @FIXME use a properly escaped variable that matches the URL context, for example
+                    refer to a firstNameSa&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>12</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The following pattern was used: \bFIXME\b and was detected in likely comment: &quot;&lt;!-- @FIXME use a properly escaped variable that matches the URL context, for example&lt;/p&gt;&lt;p&gt;                    refer to a firstNameSa&quot;, see evidence field for the suspicious comment/snippet.&lt;/p&gt;</otherinfo>
+						<reference></reference>
+						<cweid>615</cweid>
+						<wascid>13</wascid>
+						<sourceid>118</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10109</pluginid>
+						<alertRef>10109</alertRef>
+						<alert>Modern Web Application</alert>
+						<name>Modern Web Application</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000</uri>
+									<nodeName>http://localhost:4000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;a href=&quot;#&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot; style=&quot;font-size: larger&quot;&gt;&lt;i class=&quot;fa fa-info-circle&quot;&gt;&lt;/i&gt;&lt;/a&gt;</evidence>
+									<otherinfo>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/login</uri>
+									<nodeName>http://localhost:4000/login</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;a href=&quot;#&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot; style=&quot;font-size: larger&quot;&gt;&lt;i class=&quot;fa fa-info-circle&quot;&gt;&lt;/i&gt;&lt;/a&gt;</evidence>
+									<otherinfo>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial</uri>
+									<nodeName>http://localhost:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;../vendor/html5shiv.js&quot;&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div id=&quot;wrapper&quot;&gt;
+
+        &lt;!-- Sidebar --&gt;
+        &lt;nav class=&quot;navbar navbar-inverse navbar-fixed-top&quot; role=&quot;navigation&quot;&gt;
+            &lt;!-- Brand and toggle get grouped for better mobile display --&gt;
+            &lt;div class=&quot;navbar-header&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-ex1-collapse&quot;&gt;
+                    &lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+                &lt;a class=&quot;navbar-brand&quot; href=&quot;/tutorial&quot;&gt;&lt;b&gt;OWASP Node Goat Tutorial:&lt;/b&gt; Fixing OWASP Top 10 &lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Collect the nav links, forms, and other content for toggling --&gt;
+            &lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+                &lt;ul class=&quot;nav navbar-nav side-nav&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a1&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A1 Injection&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a2&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A2 Broken Auth&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a3&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A3 XSS&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a4&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A4 Insecure DOR&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a5&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A5 Misconfig&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a6&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A6 Sensitive Data&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a7&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A7 Access Controls&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a8&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A8 CSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a9&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A9 Insecure Components&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a10&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A10 Redirects&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/redos&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; ReDoS Attacks&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/ssrf&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; SSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+
+                &lt;ul class=&quot;nav navbar-nav navbar-right navbar-user&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/login&quot;&gt;&lt;i class=&quot;fa fa-power-off&quot;&gt;&lt;/i&gt; Exit&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;!-- /.navbar-collapse --&gt;
+        &lt;/nav&gt;
+
+        &lt;div id=&quot;page-wrapper&quot;&gt;
+
+            &lt;div class=&quot;row&quot;&gt;
+                &lt;div class=&quot;col-lg-12&quot;&gt;
+                    &lt;h1&gt;A1 - Injection 
+                        &lt;small&gt;&lt;/small&gt;
+                    &lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;!-- /.row --&gt;
+            
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;bs-example&quot; style=&quot;margin-bottom: 40px;&quot;&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Exploitability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Prevalence: COMMON&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Detectability: AVERAGE&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Technical Impact: SEVERE&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Injection flaws occur when untrusted data is sent to an interpreter as part of a command or query. The attacker&#x2019;s hostile data can trick the interpreter into executing unintended commands or accessing data without proper authorization.
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;!--
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Real World Attack Incident Examples&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Screencast here ...
+            &lt;/div&gt;
+        &lt;/div&gt;
+        --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- accordions --&gt;
+&lt;div class=&quot;panel-group&quot; id=&quot;accordion&quot;&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseOne&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt;A1 - 1 Server Side JS Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseOne&quot; class=&quot;panel-collapse collapse in&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        When
+                        &lt;code&gt;eval()&lt;/code&gt;,
+                        &lt;code&gt;setTimeout()&lt;/code&gt;,
+                        &lt;code&gt;setInterval()&lt;/code&gt;,
+                        &lt;code&gt;Function()&lt;/code&gt;are used to process user provided inputs, it can be exploited by an attacker to inject and execute malicious JavaScript code on server.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Web applications using the JavaScript
+                            &lt;code&gt;eval()&lt;/code&gt;function to parse the incoming data without any type of input validation are vulnerable to this attack. An attacker can inject arbitrary JavaScript code to be executed on the server. Similarly
+                            &lt;code&gt;setTimeout()&lt;/code&gt;, and
+                            &lt;code&gt;setInterval()&lt;/code&gt;functions can take code in string format as a first argument causing same issues as
+                            &lt;code&gt;eval()&lt;/code&gt;.
+                        &lt;/p&gt;
+                        &lt;p&gt;This vulnerability can be very critical and damaging by allowing attacker to send various types of commands.&lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;b&gt;Denial of Service Attack:&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/krOx9QWwcYw?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                        &lt;p&gt;
+                            An effective denial-of-service attack can be executed simply by sending the commands below to
+                            &lt;code&gt;eval()&lt;/code&gt;function:
+                        &lt;/p&gt;
+
+
+                        &lt;pre&gt;while(1)&lt;/pre&gt;
+                        &lt;p&gt;
+                            This input will cause the target server&apos;s event loop to use 100% of its processor time and unable to process any other incoming requests until process is restarted.
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            An alternative DoS attack would be to simply exit or kill the running process:
+                            &lt;pre&gt;process.exit()&lt;/pre&gt; or &lt;pre&gt;process.kill(process.pid) &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;b&gt;File System Access&lt;/b&gt;
+                            &lt;br/&gt;
+                        &lt;/p&gt;
+                        &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/Mr-Jh9bjSLo?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                        &lt;p&gt;
+                            Another potential goal of an attacker might be to read the contents of files from the server. For example, following two commands list the contents of the current directory and parent directory respectively:
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readdirSync(&apos;.&apos;).toString())&lt;/pre&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readdirSync(&apos;..&apos;).toString()) &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            Once file names are obtained, an attacker can issue the command below to view the actual contents of a file:
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readFileSync(filename))&lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            An attacker can further exploit this vulnerability by writing and executing harmful binary files using
+                            &lt;code&gt;fs&lt;/code&gt;and
+                            &lt;code&gt;child_process&lt;/code&gt;modules.
+                        &lt;/p&gt;
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        To prevent server-side js injection attacks:
+                        &lt;ul&gt;
+                            &lt;li&gt;Validate user inputs on server side before processing&lt;/li&gt;
+                            &lt;li&gt;Do not use
+                                &lt;code&gt;eval()&lt;/code&gt;function to parse user inputs. Avoid using other commands with similar effect, such as
+                                &lt;code&gt;setTimeOut()&lt;/code&gt;,
+                                &lt;code&gt;setInterval()&lt;/code&gt;, and
+                                &lt;code&gt;Function()&lt;/code&gt;.
+                            &lt;/li&gt;
+                            &lt;li&gt;
+                                For parsing JSON input, instead of using
+                                &lt;code&gt;eval()&lt;/code&gt;, use a safer alternative such as
+                                &lt;code&gt;JSON.parse()&lt;/code&gt;. For type conversions use type related
+                                &lt;code&gt;parseXXX()&lt;/code&gt;methods.
+                            &lt;/li&gt;
+                            &lt;li&gt;Include
+                                &lt;code&gt;&quot;use strict&quot;&lt;/code&gt;at the beginning of a function, which enables &lt;a target=&quot;_blank&quot; href=&quot;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode&quot;&gt; strict mode &lt;/a&gt;within the enclosing function scope.&lt;/li&gt;
+
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;In
+                            &lt;code&gt;routes/contributions.js&lt;/code&gt;, the
+                            &lt;code&gt;handleContributionsUpdate()&lt;/code&gt;function insecurely uses
+                            &lt;code&gt;eval()&lt;/code&gt;to convert user supplied contribution amounts to integer.
+                            &lt;pre&gt;
+        // Insecure use of eval() to parse inputs
+        var preTax = eval(req.body.preTax);
+        var afterTax = eval(req.body.afterTax);
+        var roth = eval(req.body.roth);
+                            &lt;/pre&gt; This makes application vulnerable to SSJS attack. It can fixed simply by using
+                            &lt;code&gt;parseInt()&lt;/code&gt;instead.
+                            &lt;pre&gt;
+        //Fix for A1 -1 SSJS Injection attacks - uses alternate method to eval
+        var preTax = parseInt(req.body.preTax);
+        var afterTax = parseInt(req.body.afterTax);
+        var roth = parseInt(req.body.roth);
+                            &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;In addition, all functions begin with
+                            &lt;code&gt;use strict&lt;/code&gt;pragma.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Further Reading&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;ul&gt;
+                            &lt;li&gt;&lt;a target=&quot;_blank&quot; href=&quot;https://media.blackhat.com/bh-us-11/Sullivan/BH_US_11_Sullivan_Server_Side_WP.pdf&quot;&gt;&#x201c;ServerSide JavaScript Injection: Attacking NoSQL and Node.js&quot;&lt;/a&gt; a whitepaper by Bryan Sullivan.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /ssjs --&gt;
+
+    &lt;!-- DB Injection --&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseTwo&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A1 - 2 SQL and NoSQL Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseTwo&quot; class=&quot;panel-collapse&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            SQL and NoSQL injections enable an attacker to inject code into the query that would be executed by the database. These flaws are introduced when software developers create dynamic database queries that include user supplied input.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;Both SQL and NoSQL databases are vulnerable to injection attack. Here is an example of equivalent attack in both cases, where attacker manages to retrieve admin user&apos;s record without knowing password:&lt;/p&gt;
+                        &lt;h5&gt;1. SQL Injection&lt;/h5&gt;
+                        &lt;p&gt;Lets consider an example SQL statement used to authenticate the user with username and password&lt;/p&gt;
+                        &lt;pre&gt;SELECT * FROM accounts WHERE username = &apos;$username&apos; AND password = &apos;$password&apos;&lt;/pre&gt;
+                        &lt;p&gt;If this statement is not prepared or properly handled when constructed, an attacker may be able to supply
+                            &lt;code&gt;admin&apos; --&lt;/code&gt;in the username field to access the admin user&apos;s account bypassing the condition that checks for the password. The resultant SQL query would looks like:&lt;/p&gt;
+                        &lt;pre&gt;SELECT * FROM accounts WHERE username = &apos;admin&apos; -- AND password = &apos;&apos;&lt;/pre&gt;
+                        &lt;br/&gt;
+                        &lt;h5&gt;2. NoSQL Injection&lt;/h5&gt;
+                        &lt;p&gt;The equivalent of above query for NoSQL MongoDB database is:&lt;/p&gt;
+                        &lt;pre&gt;db.accounts.find({username: username, password: password});&lt;/pre&gt;
+                        &lt;p&gt;While here we are no longer dealing with query language, an attacker can still achieve the same results as SQL injection by supplying JSON input object as below:&lt;/p&gt;
+                        &lt;pre&gt;
+{
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: {$gt: &quot;&quot;}
+}
+                        &lt;/pre&gt;
+                        &lt;p&gt;In MongoDB,
+                            &lt;code&gt;$gt&lt;/code&gt;selects those documents where the value of the field is greater than (i.e. &gt;) the specified value. Thus above statement compares password in database with empty string for greatness, which returns
+                            &lt;code&gt;true&lt;/code&gt;.&lt;/p&gt;
+                        &lt;p&gt;The same results can be achieved using other comparison operator such as
+                            &lt;code&gt;$ne&lt;/code&gt;.&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;SSJS Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Server-side JavaScript Injection (SSJS) is an attack where JavaScript code is injected and executed in a server component. MongoDB specifically, is vulnerable to this attack when queries are run without proper sanitization.
+                        &lt;/p&gt;
+
+                        &lt;h5&gt;$where operator&lt;/h5&gt;
+                        &lt;p&gt;
+                            MongoDB&apos;s
+                            &lt;code&gt;$where&lt;/code&gt; operator performs JavaScript expression evaluation on the MongoDB server. If the user is able to inject direct code into such queries then such an attack can take place
+                        &lt;/p&gt;
+
+                        &lt;p&gt;
+                            Lets consider an example query:
+                        &lt;/p&gt;
+                        &lt;pre&gt; db.allocationsCollection.find({ $where: &quot;this.userId == &apos;&quot; + parsedUserId + &quot;&apos; &amp;&amp; &quot; + &quot;this.stocks &gt; &quot; + &quot;&apos;&quot; + threshold + &quot;&apos;&quot; }); &lt;/pre&gt;
+
+                        &lt;p&gt;
+                            The code will match all documents which have a
+                            &lt;code&gt;userId&lt;/code&gt; field as specified by
+                            &lt;code&gt;parsedUserId&lt;/code&gt; and a
+                            &lt;code&gt;stocks&lt;/code&gt; field as specified by
+                            &lt;code&gt;threshold&lt;/code&gt;. The problem is that these parameters are not validated, filtered, or sanitised, and vulnerable to SSJS Injection.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        Here are some measures to prevent SQL / NoSQL injection attacks, or minimize impact if it happens:
+                        &lt;ul&gt;
+                            &lt;li&gt;Prepared Statements: For SQL calls, use prepared statements instead of building dynamic queries using string concatenation.&lt;/li&gt;
+                            &lt;li&gt;Input Validation: Validate inputs to detect malicious values. For NoSQL databases, also validate input types against expected types&lt;/li&gt;
+                            &lt;li&gt;Least Privilege: To minimize the potential damage of a successful injection attack, do not assign DBA or admin type access rights to your application accounts. Similarly minimize the privileges of the operating system account that the database process runs under.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;&lt;strong&gt;Note: These vulnerabilities are not present when using an Atlas M0 cluster with NodeGoat.&lt;/strong&gt;&lt;/p&gt;
+                        &lt;p&gt;The Allocations page of the demo application is vulnerable to NoSQL Injection. For example, set the stocks threshold filter to:&lt;/p&gt;
+                        &lt;pre&gt;1&apos;; return 1 == &apos;1&lt;/pre&gt;
+                        &lt;p&gt;This will retrieve allocations for all the users in the database.&lt;/p&gt;
+                        &lt;p&gt;An attacker could also send the following input for the
+                            &lt;code&gt;threshold&lt;/code&gt; field in the request&apos;s query, which will create a valid JavaScript expression and satisfy the
+                            &lt;code&gt; $where&lt;/code&gt; query as well, resulting in a DoS attack on the MongoDB server:
+                        &lt;/p&gt;
+                        &lt;pre&gt;http://localhost:4000/allocations/2?threshold=5&apos;;while(true){};&apos; &lt;/pre&gt;
+                        &lt;p&gt;
+                            You can also just drop the following into the Stocks Threshold input box:
+                        &lt;/p&gt;
+                        &lt;pre&gt;&apos;;while(true){};&apos;&lt;/pre&gt;
+                        &lt;p&gt;For these vulnerabilities, bare minimum fixes can be found in
+                        &lt;code&gt;allocations.html&lt;/code&gt; and
+                        &lt;code&gt;allocations-dao.js&lt;/code&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /NoSQL Injection --&gt;
+
+    &lt;!-- Log Injection --&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseThree&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A1 - 3 Log Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseThree&quot; class=&quot;panel-collapse&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Log injection vulnerabilities enable an attacker to forge and tamper with an application&apos;s logs.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;An attacker may craft a malicious request that may deliberately fail, which the application will log, and when attacker&apos;s user input is unsanitized, the payload is sent as-is to the logging facility. Vulnerabilities may vary depending on the logging facility:&lt;/p&gt;
+                        &lt;h5&gt;1. Log Forging (CRLF) &lt;/h5&gt;
+                        &lt;p&gt;Lets consider an example where an application logs a failed attempt to login to the system. A very common example for this is as follows:
+                        &lt;/p&gt;
+                        &lt;pre&gt;
+var userName = req.body.userName;
+console.log(&apos;Error: attempt to login with invalid user: &apos;, userName);
+                        &lt;/pre&gt;
+                        &lt;p&gt;When user input is unsanitized and the output mechanism is an ordinary terminal stdout facility then the application will be vulnerable to CRLF injection, where an attacker can create a malicious payload as follows:
+                        &lt;pre&gt;
+curl http://localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=[REDACTADO]&amp;_csrf=&apos;
+                        &lt;/pre&gt;
+                        Where the &lt;code&gt;userName&lt;/code&gt; parameter is encoding in the request the LF symbol which will result in a new line to begin. Resulting log output will look as follows:
+                        &lt;pre&gt;
+Error: attempt to login with invalid user:  vyva
+Error: alex moldovan failed $1,000,000 transaction
+                        &lt;/pre&gt;
+                        &lt;br/&gt;
+                        &lt;h5&gt;2. Log Injection Escalation &lt;/h5&gt;
+                        &lt;p&gt;
+                            An attacker may craft malicious input in hope of an escalated attack where the target isn&apos;t the logs themselves, but rather the actual logging system. For example, if an application has a back-office web app that manages viewing and tracking the logs, then an attacker may send an XSS payload into the log, which may not result in log forging on the log itself, but when viewed by a system administrator on the log viewing web app then it may compromise it and result in XSS injection that if the logs app is vulnerable.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+
+                        As always when dealing with user input:
+                        &lt;ul&gt;
+                            &lt;li&gt;
+                                Do not allow user input into logs
+                            &lt;/li&gt;
+                            &lt;li&gt;
+                                Encode to proper context, or sanitize user input
+                            &lt;/li&gt;
+                        &lt;/ul&gt;
+
+                        Encoding example:
+                        &lt;pre&gt;
+// Step 1: Require a module that supports encoding
+var ESAPI = require(&apos;node-esapi&apos;);
+// - Step 2: Encode the user input that will be logged in the correct context
+// following are a few examples:
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForHTML(userName));
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForJavaScript(userName));
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForURL(userName));
+                        &lt;/pre&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;For the above Log Injection vulnerability, example and fix can be found at
+                        &lt;code&gt;routes/session.js&lt;/code&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /Log Injection --&gt;
+
+&lt;/div&gt;
+&lt;!-- end accordions --&gt;
+
+        &lt;/div&gt;
+        &lt;!-- /#page-wrapper --&gt;
+
+    &lt;/div&gt;
+    &lt;!-- /#wrapper --&gt;
+
+    &lt;script src=&quot;../vendor/jquery.min.js&quot;&gt;&lt;/script&gt;</evidence>
+									<otherinfo>No links have been found while there are scripts, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a2</uri>
+									<nodeName>http://localhost:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;../vendor/html5shiv.js&quot;&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div id=&quot;wrapper&quot;&gt;
+
+        &lt;!-- Sidebar --&gt;
+        &lt;nav class=&quot;navbar navbar-inverse navbar-fixed-top&quot; role=&quot;navigation&quot;&gt;
+            &lt;!-- Brand and toggle get grouped for better mobile display --&gt;
+            &lt;div class=&quot;navbar-header&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-ex1-collapse&quot;&gt;
+                    &lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+                &lt;a class=&quot;navbar-brand&quot; href=&quot;/tutorial&quot;&gt;&lt;b&gt;OWASP Node Goat Tutorial:&lt;/b&gt; Fixing OWASP Top 10 &lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Collect the nav links, forms, and other content for toggling --&gt;
+            &lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+                &lt;ul class=&quot;nav navbar-nav side-nav&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a1&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A1 Injection&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a2&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A2 Broken Auth&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a3&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A3 XSS&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a4&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A4 Insecure DOR&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a5&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A5 Misconfig&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a6&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A6 Sensitive Data&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a7&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A7 Access Controls&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a8&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A8 CSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a9&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A9 Insecure Components&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a10&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A10 Redirects&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/redos&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; ReDoS Attacks&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/ssrf&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; SSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+
+                &lt;ul class=&quot;nav navbar-nav navbar-right navbar-user&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/login&quot;&gt;&lt;i class=&quot;fa fa-power-off&quot;&gt;&lt;/i&gt; Exit&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;!-- /.navbar-collapse --&gt;
+        &lt;/nav&gt;
+
+        &lt;div id=&quot;page-wrapper&quot;&gt;
+
+            &lt;div class=&quot;row&quot;&gt;
+                &lt;div class=&quot;col-lg-12&quot;&gt;
+                    &lt;h1&gt;A2-Broken Authentication and Session Management 
+                        &lt;small&gt;&lt;/small&gt;
+                    &lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;!-- /.row --&gt;
+            
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;bs-example&quot; style=&quot;margin-bottom: 40px;&quot;&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Exploitability: AVERAGE&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Prevalence: WIDESPREAD&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Detectability: AVERAGE&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Technical Impact: SEVERE&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;p&gt;
+                    In this attack, an attacker (who can be anonymous external attacker, a user with own account who may attempt to steal data from accounts, or an insider wanting to disguise his or her actions) uses leaks or flaws in the authentication or session management functions to impersonate other users. Application functions related to authentication and session management are often not implemented correctly, allowing attackers to compromise passwords, keys, or session tokens, or to exploit other implementation flaws to assume other users&#x2019; identities.
+                &lt;/p&gt;
+                &lt;p&gt;
+                    Developers frequently build custom authentication and session management schemes, but building these correctly is hard. As a result, these custom schemes frequently have flaws in areas such as logout, password management, timeouts, remember me, secret question, account update, etc. Finding such flaws can sometimes be difficult, as each implementation is unique.
+                &lt;/p&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+        &lt;!--
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Real World Attack Incident Examples&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Screencast here ...
+            &lt;/div&gt;
+        &lt;/div&gt;
+--&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- accordions --&gt;
+&lt;div class=&quot;panel-group&quot; id=&quot;accordion&quot;&gt;
+
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseTwo&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A2 - 1 Session Management
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseTwo&quot; class=&quot;panel-collapse collapse in&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        Session management is a critical piece of application security. It is broader risk, and requires developers take care of protecting session id, user credential secure storage, session duration, and protecting critical session data in transit.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;&lt;b&gt;Scenario #1:&lt;/b&gt; Application timeouts aren&apos;t set properly. User uses a public computer to access site. Instead of selecting &#x201c;logout&#x201d; the user simply closes the browser tab and walks away. Attacker uses the same browser an hour later, and that browser is still authenticated.&lt;/p&gt;
+
+                        &lt;p&gt;&lt;b&gt;Scenario #2: &lt;/b&gt;Attacker acts as a man-in-middle and acquires user&apos;s session id from network traffic. Then uses this authenticated session id to connect to application without needing to enter user name and password.&lt;/p&gt;
+
+                        &lt;p&gt;&lt;b&gt;Scenario #3: &lt;/b&gt;Insider or external attacker gains access to the system&apos;s password database. User passwords are not properly hashed, exposing every users&apos; password to the attacker.&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        Session management related security issues can be prevented by taking these measures:
+                        &lt;ul&gt;
+                            &lt;li&gt;User authentication credentials should be protected when stored using hashing or encryption.&lt;/li&gt;
+                            &lt;li&gt;Session IDs should not be exposed in the URL (e.g., URL rewriting).&lt;/li&gt;
+                            &lt;li&gt;Session IDs should timeout. User sessions or authentication tokens should get properly invalidated during logout.&lt;/li&gt;
+                            &lt;li&gt;Session IDs should be recreated after successful login.&lt;/li&gt;
+                            &lt;li&gt;Passwords, session IDs, and other credentials should not be sent over unencrypted connections.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Examples&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;In the insecure demo app, following issues exists:&lt;/p&gt;
+                        &lt;h3&gt;1. Protecting user credentials&lt;/h3&gt;
+                        &lt;p&gt;password gets stored in database in plain text . Here is related code in
+                            &lt;code&gt;data/user-dao.js&lt;/code&gt;
+                            &lt;code&gt;addUser()&lt;/code&gt;method:
+                            &lt;pre&gt;
+// Create user document
+var user = {
+    userName: userName,
+    firstName: firstName,
+    lastName: lastName,
+    password: password //received from request param
+};
+                        &lt;/pre&gt; To secure it, handle password storage in a safer way by using one way encryption using salt hashing as below:&lt;/p&gt;
+                        &lt;pre&gt;
+// Generate password hash
+var salt = bcrypt.genSaltSync();
+var passwordHash = bcrypt.hashSync(password, salt);
+
+// Create user document
+var user = {
+    userName: userName,
+    firstName: firstName,
+    lastName: lastName,
+    password: passwordHash
+};
+                        &lt;/pre&gt; This hash password can not be decrypted, hence more secure. To compare the password when user logs in, the user entered password gets converted to hash and compared with the hash in storage.
+
+                        &lt;pre&gt;
+if (bcrypt.compareSync(password, user.password)) {
+    callback(null, user);
+} else {
+    callback(invalidPasswordError, null);
+}
+                        &lt;/pre&gt; Note: The bcrypt module also provides asynchronous methods for creating and comparing hash.
+                        &lt;br/&gt;
+                        &lt;br/&gt;
+                        &lt;h3&gt;2. Session timeout and protecting cookies in transit&lt;/h3&gt;
+
+                        &lt;p&gt;The insecure demo application does not contain any provision to timeout user session. The session stays active until user explicitly logs out.&lt;/p&gt;
+
+                        &lt;p&gt;In addition to that, the app does not prevent cookies being accessed in script, making application vulnerable to Cross Site Scripting (XSS) attacks. Also cookies are not prevented to get sent on insecure HTTP connection.&lt;/p&gt;
+
+                        &lt;p&gt;To secure the application:&lt;/p&gt;
+                        &lt;p&gt;1. Use session based timeouts, terminate session when browser closes.&lt;/p&gt;
+                        &lt;pre&gt;
+// Enable session management using express middleware
+app.use(express.cookieParser());
+ &lt;/pre&gt;
+                        &lt;p&gt;2. In addition, sets
+                            &lt;code&gt;HTTPOnly&lt;/code&gt;HTTP header preventing cookies being accessed by scripts. The application used HTTPS secure connections, and cookies are configured to be sent only on Secure HTTPS connections by setting
+                            &lt;code&gt;Secure&lt;/code&gt;flag.
+                            &lt;pre&gt;
+app.use(express.session({
+    secret: &quot;s3Cur3&quot;,
+    cookie: {
+        httpOnly: true,
+        secure: true
+    }
+}));
+                        &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            3. When user clicks logout, destroy the session and session cookie
+                            &lt;pre&gt;
+req.session.destroy(function() {
+    res.redirect(&quot;/&quot;);
+});
+                        &lt;/pre&gt; Note: The example code uses
+                            &lt;code&gt;MemoryStore&lt;/code&gt;to manage session data, which is not designed for production environment, as it will leak memory, and will not scale past a single process. Use database based storage MongoStore or RedisStore for production. Alternatively, sessions can be managed using popular passport module.
+                        &lt;br/&gt;
+                        &lt;br/&gt;
+                        &lt;h3&gt;3. Session hijacking&lt;/h3&gt;
+
+                        &lt;p&gt;The insecure demo application does not regenerate a new session id upon user&apos;s login, therefore rendering a vulnerability of session hijacking if an attacker is able to somehow steal the cookie with the session id and use it.
+
+                        &lt;p&gt;Upon login, a security best practice with regards to cookies session management would be to regenerate the session id so that if an id was already created for a user on an insecure medium (i.e: non-HTTPS website or otherwise), or if an attacker was able to get their hands on the cookie id before the user logged-in, then the old session id will render useless as the logged-in user with new privileges holds a new session id now.
+                    &lt;/p&gt;
+
+                        &lt;p&gt;To secure the application:&lt;/p&gt;
+                        &lt;p&gt;1. Re-generate a new session id upon login (and best practice is to keep regenerating them
+upon requests or at least upon sensitive actions like a user&apos;s password reset.
+
+                            Re-generate a session id as follows:
+                            By wrapping the below code as a function callback for the method req.session.regenerate()
+                            &lt;pre&gt;
+req.session.regenerate(function() {
+
+  req.session.userId = user._id;
+
+  if (user.isAdmin) {
+    return res.redirect(&quot;/benefits&quot;);
+  } else {
+    return res.redirect(&quot;/dashboard&quot;);
+  }
+
+})
+                        &lt;/pre&gt;
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Further Reading&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;ul&gt;
+                            &lt;li&gt;&lt;a href=&quot;https://npmjs.org/package/helmet&quot;&gt;Helmet&lt;/a&gt; Security header middleware collection for express&lt;/li&gt;
+                            &lt;li&gt;&lt;a href=&quot;http://recxltd.blogspot.sg/2012/03/seven-web-server-http-headers-that.html&quot;&gt;Seven Web Server HTTP Headers that Improve Web Application Security for Free&lt;/a&gt;
+                            &lt;/li&gt;
+                            &lt;li&gt;&lt;a href=&quot;http://passportjs.org/guide/authenticate/&quot;&gt;Passport&lt;/a&gt; authentication middleware&lt;/li&gt;
+                            &lt;li&gt;&lt;a href=&quot;http://en.wikipedia.org/wiki/Session_fixation&quot;&gt;CWE-384: Session Fixation&lt;/a&gt;
+                            &lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /Session Management --&gt;
+
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseOne&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A2 - 2 Password Guessing Attacks
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseOne&quot; class=&quot;panel-collapse collapse in&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        Implementing a robust minimum password criteria (minimum length and complexity) can make it difficult for attacker to guess password.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;!--  
+                &lt;div class=&quot;panel panel-info&quot;&gt; 
+                    &lt;div class=&quot;panel-heading&quot;&gt; 
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Scenario Demo&lt;/h3&gt; 
+                    &lt;/div&gt; 
+                    &lt;div class=&quot;panel-body&quot;&gt; 
+                        Screencast showing how attack can manifest in the target application ... 
+                    &lt;/div&gt; 
+                &lt;/div&gt; 
+                --&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            The attacker can exploit this vulnerability by brute force password guessing, more likely using tools that generate random passwords.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;&lt;b&gt;Password length&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;Minimum passwords length should be at least eight (8) characters long. Combining this length with complexity makes a password difficult to guess and/or brute force.&lt;/p&gt;
+                        &lt;p&gt;&lt;b&gt;Password complexity&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;Password characters should be a combination of alphanumeric characters. Alphanumeric characters consist of letters, numbers, punctuation marks, mathematical and other conventional symbols.&lt;/p&gt;
+                        &lt;p&gt;&lt;b&gt;Username/Password Enumeration&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;Authentication failure responses should not indicate which part of the authentication data was incorrect. For example, instead of &quot;Invalid username&quot; or &quot;Invalid password&quot;, just use &quot;Invalid username and/or password&quot; for both. Error responses must be truly identical in both display and source code&lt;/p&gt;
+
+                        &lt;p&gt;&lt;b&gt;Additional Measures&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;ul&gt;
+                                &lt;li&gt;For additional protection against brute forcing, enforce account disabling after an established number of invalid login attempts (e.g., five attempts is common). The account must be disabled for a period of time sufficient to discourage brute force guessing of credentials, but not so long as to allow for a denial-of-service attack to be performed.&lt;/li&gt;
+                                &lt;li&gt;Only send non-temporary passwords over an encrypted connection or as encrypted data, such as in an encrypted email. Temporary passwords associated with email resets may be an exception. Enforce the changing of temporary passwords on the next use. Temporary passwords and links should have a short expiration time.&lt;/li&gt;
+                            &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            The demo application doesn&apos;t enforce strong password. In routes/session.js
+                            &lt;code&gt;validateSignup()&lt;/code&gt;method, the regex for password enforcement is simply &lt;pre&gt;var PASS_RE = /^.{1,20}$/;&lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            A stronger password can be enforced using the regex below, which requires at least 8 character password with numbers and both lowercase and uppercase letters.
+                            &lt;pre&gt;var PASS_RE =/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;&lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            Another issue, in routes/session.js, the
+                            &lt;code&gt;handleLoginRequest()&lt;/code&gt;enumerated whether password was incorrect or user doesn&apos;t exist.This information can be valuable to an attacker with brute forcing attempts. This can be easily fixed using a generic error message such as &quot;Invalid username and/or password&quot;.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /Password Complexity --&gt;
+
+
+&lt;/div&gt;
+&lt;!-- end accordions --&gt;
+
+        &lt;/div&gt;
+        &lt;!-- /#page-wrapper --&gt;
+
+    &lt;/div&gt;
+    &lt;!-- /#wrapper --&gt;
+
+    &lt;script src=&quot;../vendor/jquery.min.js&quot;&gt;&lt;/script&gt;</evidence>
+									<otherinfo>No links have been found while there are scripts, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/tutorial/a4</uri>
+									<nodeName>http://localhost:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;../vendor/html5shiv.js&quot;&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div id=&quot;wrapper&quot;&gt;
+
+        &lt;!-- Sidebar --&gt;
+        &lt;nav class=&quot;navbar navbar-inverse navbar-fixed-top&quot; role=&quot;navigation&quot;&gt;
+            &lt;!-- Brand and toggle get grouped for better mobile display --&gt;
+            &lt;div class=&quot;navbar-header&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-ex1-collapse&quot;&gt;
+                    &lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+                &lt;a class=&quot;navbar-brand&quot; href=&quot;/tutorial&quot;&gt;&lt;b&gt;OWASP Node Goat Tutorial:&lt;/b&gt; Fixing OWASP Top 10 &lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Collect the nav links, forms, and other content for toggling --&gt;
+            &lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+                &lt;ul class=&quot;nav navbar-nav side-nav&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a1&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A1 Injection&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a2&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A2 Broken Auth&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a3&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A3 XSS&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a4&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A4 Insecure DOR&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a5&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A5 Misconfig&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a6&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A6 Sensitive Data&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a7&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A7 Access Controls&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a8&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A8 CSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a9&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A9 Insecure Components&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a10&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A10 Redirects&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/redos&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; ReDoS Attacks&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/ssrf&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; SSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+
+                &lt;ul class=&quot;nav navbar-nav navbar-right navbar-user&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/login&quot;&gt;&lt;i class=&quot;fa fa-power-off&quot;&gt;&lt;/i&gt; Exit&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;!-- /.navbar-collapse --&gt;
+        &lt;/nav&gt;
+
+        &lt;div id=&quot;page-wrapper&quot;&gt;
+
+            &lt;div class=&quot;row&quot;&gt;
+                &lt;div class=&quot;col-lg-12&quot;&gt;
+                    &lt;h1&gt;A4-Insecure Direct Object References
+                        &lt;small&gt;&lt;/small&gt;
+                    &lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;!-- /.row --&gt;
+            
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;bs-example&quot; style=&quot;margin-bottom: 40px;&quot;&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Exploitability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Prevalence: COMMON&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Detectability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Technical Impact: MODERATE&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                A direct object reference occurs when a developer exposes a reference to an internal implementation object, such as a file, directory, or database key. Without an access control check or other protection, attackers can manipulate these references to access unauthorized data.&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;p&gt;
+                    If an applications uses the actual name or key of an object when generating web pages, and doesn&apos;t verify if the user is authorized for the target object, this can result in an insecure direct object reference flaw. An attacker can exploit such flaws by manipulating parameter values. Unless object references are unpredictable, it is easy for an attacker to access all available data of that type.
+                &lt;/p&gt;
+                &lt;p&gt;
+                    For example, the insure demo application uses userid as part of the url to access the allocations (/allocations/{id}). An attacker can manipulate id value and access other user&apos;s allocation information.
+                    &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/KFTRMw5F_eg?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;ol&gt;
+                    &lt;li&gt;
+                        &lt;b&gt;Check access: &lt;/b&gt; Each use of a direct object reference from an untrusted source must include an access control check to ensure the user is authorized for the requested object.
+                    &lt;/li&gt;
+                    &lt;li&gt;
+                        &lt;b&gt;Use per user or session indirect object references:&lt;/b&gt; Instead of exposing actual database keys as part of the access links, use temporary per-user indirect reference. For example, instead of using the resource&#x2019;s database key, a drop down list of six resources authorized for the current user could use the numbers 1 to 6 or unique random numbers to indicate which value the user selected. The application has to map the per-user indirect reference back to the actual database key on the server.
+                    &lt;/li&gt;
+                    &lt;li&gt; &lt;b&gt;Testing and code analysis:&lt;/b&gt; Testers can easily manipulate parameter values to detect such flaws. In addition, code analysis can quickly show whether authorization is properly verified.
+                    &lt;/li&gt;
+                &lt;/ol&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;p&gt;
+                    In
+                    &lt;code&gt;routes/allocations.js&lt;/code&gt;, the insecure application takes user id from url to fetch the allocations.
+                    &lt;pre&gt;
+    var userId = req.params.userId;
+    allocationsDAO.getByUserId(userId, function(error, allocations) {
+
+        if (error) return next(error);
+
+        return res.render(&quot;allocations&quot;, allocations);
+    });
+                &lt;/pre&gt;
+                &lt;/p&gt;
+                &lt;p&gt;
+                    A safer alternative is to always retrieve allocations for logged in user (using
+                    &lt;code&gt;req.session.userId&lt;/code&gt;)instead of taking it from url.
+                &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+&lt;/div&gt;
+
+        &lt;/div&gt;
+        &lt;!-- /#page-wrapper --&gt;
+
+    &lt;/div&gt;
+    &lt;!-- /#wrapper --&gt;
+
+    &lt;script src=&quot;../vendor/jquery.min.js&quot;&gt;&lt;/script&gt;</evidence>
+									<otherinfo>No links have been found while there are scripts, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;This is an informational alert and so no changes are required.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.&lt;/p&gt;</otherinfo>
+						<reference></reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10049</pluginid>
+						<alertRef>10049-1</alertRef>
+						<alert>Non-Storable Content</alert>
+						<name>Non-Storable Content</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000</uri>
+									<nodeName>http://localhost:4000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>302</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/</uri>
+									<nodeName>http://localhost:4000/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>302</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;The content may be marked as storable by ensuring that the following conditions are satisfied:&lt;/p&gt;&lt;p&gt;The request method must be understood by the cache and defined as being cacheable (&quot;GET&quot;, &quot;HEAD&quot;, and &quot;POST&quot; are currently defined as cacheable)&lt;/p&gt;&lt;p&gt;The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)&lt;/p&gt;&lt;p&gt;The &quot;no-store&quot; cache directive must not appear in the request or response header fields&lt;/p&gt;&lt;p&gt;For caching by &quot;shared&quot; caches such as &quot;proxy&quot; caches, the &quot;private&quot; response directive must not appear in the response&lt;/p&gt;&lt;p&gt;For caching by &quot;shared&quot; caches such as &quot;proxy&quot; caches, the &quot;Authorization&quot; header field must not appear in the request, unless the response explicitly allows it (using one of the &quot;must-revalidate&quot;, &quot;public&quot;, or &quot;s-maxage&quot; Cache-Control response directives)&lt;/p&gt;&lt;p&gt;In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:&lt;/p&gt;&lt;p&gt;It must contain an &quot;Expires&quot; header field&lt;/p&gt;&lt;p&gt;It must contain a &quot;max-age&quot; response directive&lt;/p&gt;&lt;p&gt;For &quot;shared&quot; caches such as &quot;proxy&quot; caches, it must contain a &quot;s-maxage&quot; response directive&lt;/p&gt;&lt;p&gt;It must contain a &quot;Cache Control Extension&quot; that allows it to be cached&lt;/p&gt;&lt;p&gt;It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
+						<cweid>524</cweid>
+						<wascid>13</wascid>
+						<sourceid>7</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10112</pluginid>
+						<alertRef>10112</alertRef>
+						<alert>Session Management Response Identified</alert>
+						<name>Session Management Response Identified</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The given response has been identified as containing a session management token. The &apos;Other Info&apos; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000</uri>
+									<nodeName>http://localhost:4000</nodeName>
+									<method>GET</method>
+									<param>sessionId</param>
+									<attack></attack>
+									<evidence>sessionId</evidence>
+									<otherinfo>cookie:sessionId</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/robots.txt</uri>
+									<nodeName>http://localhost:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param>sessionId</param>
+									<attack></attack>
+									<evidence>sessionId</evidence>
+									<otherinfo>cookie:sessionId</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/sitemap.xml</uri>
+									<nodeName>http://localhost:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param>sessionId</param>
+									<attack></attack>
+									<evidence>sessionId</evidence>
+									<otherinfo>cookie:sessionId</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/signup</uri>
+									<nodeName>http://localhost:4000/signup ()(_csrf,email,firstName,lastName,password,userName,verify)</nodeName>
+									<method>POST</method>
+									<param>sessionId</param>
+									<attack></attack>
+									<evidence>sessionId</evidence>
+									<otherinfo>cookie:sessionId</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>4</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;This is an informational alert rather than a vulnerability and so there is nothing to fix.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;cookie:sessionId&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>7</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10049</pluginid>
+						<alertRef>10049-3</alertRef>
+						<alert>Storable and Cacheable Content</alert>
+						<name>Storable and Cacheable Content</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where &quot;shared&quot; caching servers such as &quot;proxy&quot; caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000</uri>
+									<nodeName>http://localhost:4000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/login</uri>
+									<nodeName>http://localhost:4000/login</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/robots.txt</uri>
+									<nodeName>http://localhost:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/signup</uri>
+									<nodeName>http://localhost:4000/signup</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/sitemap.xml</uri>
+									<nodeName>http://localhost:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:&lt;/p&gt;&lt;p&gt;Cache-Control: no-cache, no-store, must-revalidate, private&lt;/p&gt;&lt;p&gt;Pragma: no-cache&lt;/p&gt;&lt;p&gt;Expires: 0&lt;/p&gt;&lt;p&gt;This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
+						<cweid>524</cweid>
+						<wascid>13</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10049</pluginid>
+						<alertRef>10049-2</alertRef>
+						<alert>Storable but Non-Cacheable Content</alert>
+						<name>Storable but Non-Cacheable Content</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response contents are storable by caching components such as proxy servers, but will not be retrieved directly from the cache, without validating the request upstream, in response to similar requests from other users.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:4000/vendor/bootstrap/bootstrap.css</uri>
+									<nodeName>http://localhost:4000/vendor/bootstrap/bootstrap.css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>max-age=0</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/vendor/theme/font-awesome/css/font-awesome.min.css</uri>
+									<nodeName>http://localhost:4000/vendor/theme/font-awesome/css/font-awesome.min.css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>max-age=0</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:4000/vendor/theme/sb-admin.css</uri>
+									<nodeName>http://localhost:4000/vendor/theme/sb-admin.css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>max-age=0</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>3</count>
+						<systemic>false</systemic>
+						<solution></solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
+						<cweid>524</cweid>
+						<wascid>13</wascid>
+						<sourceid>25</sourceid>
+					</alertitem>
+				
+			</alerts>
+		</site>
+	
+	
+		<insights>
+			
+				<insight>
+					<level>Low</level>
+					<reason>Warning</reason>
+					<site></site>
+					<key>insight.log.warn</key>
+					<description>ZAP warnings logged - see the zap.log file for details</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>64</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.code.3xx</key>
+					<description>Percentage of responses with status code 3xx</description>
+					<statistic>9</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.code.4xx</key>
+					<description>Percentage of responses with status code 4xx</description>
+					<statistic>26</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.ctype.application/javascript</key>
+					<description>Percentage of endpoints with content type application/javascript</description>
+					<statistic>12</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.ctype.image/png</key>
+					<description>Percentage of endpoints with content type image/png</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>6</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>69</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>9</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>91</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>8</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:4000</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>62</statistic>
+				</insight>
+			
+		</insights>
+	
+	
+	
+</OWASPZAPReport>

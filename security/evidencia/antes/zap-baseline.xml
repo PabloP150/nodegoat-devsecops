@@ -1,0 +1,2926 @@
+<?xml version="1.0"?>
+<OWASPZAPReport programName="ZAP" version="2.17.1" generated="Tue, 1 Dec 2026 13:20:14" created="2026-12-01T13:20:14.916971847Z">
+	
+		<site name="http://host.docker.internal:4000" host="host.docker.internal" port="4000" ssl="false">
+			<alerts>
+				
+					<alertitem>
+						<pluginid>10028</pluginid>
+						<alertRef>10028</alertRef>
+						<alert>Off-site Redirect</alert>
+						<name>Off-site Redirect</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>High (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Open redirects are one of the OWASP 2010 Top Ten vulnerabilities. This check looks at user-supplied input in query string parameters and POST data to identify where open redirects might be possible. Open redirects occur when an application allows user-supplied input (e.g. https://nottrusted.com) to control an off-site destination. This is generally a pretty accurate way to find where 301 or 302 redirects could be exploited by spammers or phishing attacks.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;For example an attacker could supply a user with the following link: https://example.com/example.php?url=https://malicious.example.com.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;NOTE: For the purposes of the passive check the authority portion of the origin and destination were compared. Manual testing may be required to validate the impact of this finding.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras</uri>
+									<nodeName>http://host.docker.internal:4000/learn (url)</nodeName>
+									<method>GET</method>
+									<param>url</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:
+
+http://host.docker.internal:4000/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras
+
+The user input found was:
+
+url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras
+
+The context was:
+
+https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;To avoid the open redirect vulnerability, parameters of the application script/program must be validated before sending 302 HTTP code (redirect) to the client browser. Implement safe redirect functionality that only redirects to relative URI&apos;s, or a list of trusted domains.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The 301 or 302 response to a request for the following URL appeared to contain user input in the location header:&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;http://host.docker.internal:4000/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;The user input found was:&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;The context was:&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html&lt;/p&gt;&lt;p&gt;https://cwe.mitre.org/data/definitions/601.html&lt;/p&gt;</reference>
+						<cweid>601</cweid>
+						<wascid>38</wascid>
+						<sourceid>80</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-13</alertRef>
+						<alert>CSP: Failure to Define Directive with No Fallback</alert>
+						<name>CSP: Failure to Define Directive with No Fallback</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medium (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;The Content Security Policy fails to define one of the directives that has no fallback. Missing/excluding them is the same as allowing anything.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/allocations/</uri>
+									<nodeName>http://host.docker.internal:4000/allocations/</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/robots.txt</uri>
+									<nodeName>http://host.docker.internal:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/server.js</uri>
+									<nodeName>http://host.docker.internal:4000/server.js</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/sitemap.xml</uri>
+									<nodeName>http://host.docker.internal:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/span</uri>
+									<nodeName>http://host.docker.internal:4000/span</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;self&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>84</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10038</pluginid>
+						<alertRef>10038-1</alertRef>
+						<alert>Content Security Policy (CSP) Header Not Set</alert>
+						<name>Content Security Policy (CSP) Header Not Set</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medium (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page &#x2014; covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000</uri>
+									<nodeName>http://host.docker.internal:4000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/signup</uri>
+									<nodeName>http://host.docker.internal:4000/signup</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP&lt;/p&gt;&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html&lt;/p&gt;&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://w3c.github.io/webappsec-csp/&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp&lt;/p&gt;&lt;p&gt;https://caniuse.com/#feat=contentsecuritypolicy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10020</pluginid>
+						<alertRef>10020-1</alertRef>
+						<alert>Missing Anti-clickjacking Header</alert>
+						<name>Missing Anti-clickjacking Header</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response does not protect against &apos;ClickJacking&apos; attacks. It should include either Content-Security-Policy with &apos;frame-ancestors&apos; directive or X-Frame-Options.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000</uri>
+									<nodeName>http://host.docker.internal:4000</nodeName>
+									<method>GET</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login</nodeName>
+									<method>GET</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/signup</uri>
+									<nodeName>http://host.docker.internal:4000/signup</nodeName>
+									<method>GET</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.&lt;/p&gt;&lt;p&gt;If you expect the page to be framed only by pages on your server (e.g. it&apos;s part of a FRAMESET) then you&apos;ll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy&apos;s &quot;frame-ancestors&quot; directive.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options&lt;/p&gt;</reference>
+						<cweid>1021</cweid>
+						<wascid>15</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10099</pluginid>
+						<alertRef>10099</alertRef>
+						<alert>Source Code Disclosure - SQL</alert>
+						<name>Source Code Disclosure - SQL</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Application Source Code was disclosed by the web server. - SQL&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>SELECT * FROM accounts WHERE username </evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>SELECT * FROM accounts WHERE username </evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that application Source Code is not available with alternative extensions, and ensure that source code is not present within other files or data deployed to the web server, or served by the web server.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://nhimg.org/twitter-breach&lt;/p&gt;</reference>
+						<cweid>540</cweid>
+						<wascid>13</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10003</pluginid>
+						<alertRef>10003</alertRef>
+						<alert>Vulnerable JS Library</alert>
+						<name>Vulnerable JS Library</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The identified library appears to be vulnerable.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>* Bootstrap v3.0.0</evidence>
+									<otherinfo>The identified library bootstrap, version 3.0.0 is vulnerable.
+CVE-2019-8331
+CVE-2018-14040
+CVE-2018-20677
+CVE-2018-20676
+CVE-2018-14042
+CVE-2016-10735
+CVE-2024-6485
+https://github.com/twbs/bootstrap/issues/28236
+https://nvd.nist.gov/vuln/detail/CVE-2024-6485
+https://www.herodevs.com/vulnerability-directory/cve-2024-6485
+https://github.com/twbs/bootstrap/issues/20184
+https://github.com/advisories/GHSA-vxmc-5x29-h64v
+https://github.com/advisories/GHSA-ph58-4vrj-w6hr
+https://github.com/twbs/bootstrap
+https://github.com/twbs/bootstrap/issues/20631
+https://github.com/advisories/GHSA-4p24-vmcr-4gqj
+https://github.com/advisories/GHSA-9v3m-8fp8-mj99
+https://nvd.nist.gov/vuln/detail/CVE-2018-20676
+</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/jquery.min.js</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/jquery.min.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>/*! jQuery v1.10.2</evidence>
+									<otherinfo>The identified library jquery, version 1.10.2 is vulnerable.
+CVE-2020-11023
+CVE-2015-9251
+CVE-2019-11358
+https://github.com/jquery/jquery/issues/2432
+http://blog.jquery.com/2016/01/08/jquery-2-2-and-1-12-released/
+http://research.insecurelabs.org/jquery/test/
+https://blog.jquery.com/2019/04/10/jquery-3-4-0-released/
+https://nvd.nist.gov/vuln/detail/CVE-2019-11358
+https://github.com/advisories/GHSA-rmxg-73gg-4p98
+https://nvd.nist.gov/vuln/detail/CVE-2015-9251
+https://github.com/jquery/jquery/commit/753d591aea698e57d6db58c9f722cd0808619b1b
+https://bugs.jquery.com/ticket/11974
+https://github.com/jquery/jquery.com/issues/162
+https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/
+</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Upgrade to the latest version of the affected library.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The identified library bootstrap, version 3.0.0 is vulnerable.&lt;/p&gt;&lt;p&gt;CVE-2019-8331&lt;/p&gt;&lt;p&gt;CVE-2018-14040&lt;/p&gt;&lt;p&gt;CVE-2018-20677&lt;/p&gt;&lt;p&gt;CVE-2018-20676&lt;/p&gt;&lt;p&gt;CVE-2018-14042&lt;/p&gt;&lt;p&gt;CVE-2016-10735&lt;/p&gt;&lt;p&gt;CVE-2024-6485&lt;/p&gt;&lt;p&gt;https://github.com/twbs/bootstrap/issues/28236&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2024-6485&lt;/p&gt;&lt;p&gt;https://www.herodevs.com/vulnerability-directory/cve-2024-6485&lt;/p&gt;&lt;p&gt;https://github.com/twbs/bootstrap/issues/20184&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-vxmc-5x29-h64v&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-ph58-4vrj-w6hr&lt;/p&gt;&lt;p&gt;https://github.com/twbs/bootstrap&lt;/p&gt;&lt;p&gt;https://github.com/twbs/bootstrap/issues/20631&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-4p24-vmcr-4gqj&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-9v3m-8fp8-mj99&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2018-20676&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/&lt;/p&gt;</reference>
+						<cweid>1395</cweid>
+						<wascid>-1</wascid>
+						<sourceid>32</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90022</pluginid>
+						<alertRef>90022</alertRef>
+						<alert>Application Error Disclosure</alert>
+						<name>Application Error Disclosure</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/allocations/4?threshold=ZAP</uri>
+									<nodeName>http://host.docker.internal:4000/allocations/4 (threshold)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference></reference>
+						<cweid>550</cweid>
+						<wascid>13</wascid>
+						<sourceid>144</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10054</pluginid>
+						<alertRef>10054-1</alertRef>
+						<alert>Cookie without SameSite Attribute</alert>
+						<name>Cookie without SameSite Attribute</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a &apos;cross-site&apos; request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000</uri>
+									<nodeName>http://host.docker.internal:4000</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>set-cookie: connect.sid</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/robots.txt</uri>
+									<nodeName>http://host.docker.internal:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>set-cookie: connect.sid</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/sitemap.xml</uri>
+									<nodeName>http://host.docker.internal:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>set-cookie: connect.sid</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/signup</uri>
+									<nodeName>http://host.docker.internal:4000/signup ()(_csrf,email,firstName,lastName,password,userName,verify)</nodeName>
+									<method>POST</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>set-cookie: connect.sid</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>4</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that the SameSite attribute is set to either &apos;lax&apos; or ideally &apos;strict&apos; for all cookies.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site&lt;/p&gt;</reference>
+						<cweid>1275</cweid>
+						<wascid>13</wascid>
+						<sourceid>6</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10017</pluginid>
+						<alertRef>10017</alertRef>
+						<alert>Cross-Domain JavaScript Source File Inclusion</alert>
+						<name>Cross-Domain JavaScript Source File Inclusion</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The page includes one or more script files from a third-party domain.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000</uri>
+									<nodeName>http://host.docker.internal:4000</nodeName>
+									<method>GET</method>
+									<param>http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js</param>
+									<attack></attack>
+									<evidence>&lt;script src=&apos;http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js&apos;&gt;&lt;/&quot; + &quot;script&gt;&quot;);&lt;/script&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login</nodeName>
+									<method>GET</method>
+									<param>http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js</param>
+									<attack></attack>
+									<evidence>&lt;script src=&apos;http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js&apos;&gt;&lt;/&quot; + &quot;script&gt;&quot;);&lt;/script&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/signup</uri>
+									<nodeName>http://host.docker.internal:4000/signup</nodeName>
+									<method>GET</method>
+									<param>http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js</param>
+									<attack></attack>
+									<evidence>&lt;script src=&apos;http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js&apos;&gt;&lt;/&quot; + &quot;script&gt;&quot;);&lt;/script&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js</param>
+									<attack></attack>
+									<evidence>&lt;script src=&apos;http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js&apos;&gt;&lt;/&quot; + &quot;script&gt;&quot;);&lt;/script&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param>http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js</param>
+									<attack></attack>
+									<evidence>&lt;script src=&apos;http://&quot; + (location.host || &quot;localhost&quot;).split(&quot;:&quot;)[0] + &quot;:35729/livereload.js&apos;&gt;&lt;/&quot; + &quot;script&gt;&quot;);&lt;/script&gt;</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure JavaScript source files are loaded from only trusted sources, and the sources can&apos;t be controlled by end users of the application.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference></reference>
+						<cweid>829</cweid>
+						<wascid>15</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90004</pluginid>
+						<alertRef>90004-2</alertRef>
+						<alert>Cross-Origin-Embedder-Policy Header Missing or Invalid</alert>
+						<name>Cross-Origin-Embedder-Policy Header Missing or Invalid</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Cross-Origin-Embedder-Policy header is a response header that prevents a document from loading any cross-origin resources that don&apos;t explicitly grant the document permission (using CORP or CORS).&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a4</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Embedder-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>4</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that the application/web server sets the Cross-Origin-Embedder-Policy header appropriately, and that it sets the Cross-Origin-Embedder-Policy header to &apos;require-corp&apos; for documents.&lt;/p&gt;&lt;p&gt;If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Embedder-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-embedder-policy).&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>14</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90004</pluginid>
+						<alertRef>90004-3</alertRef>
+						<alert>Cross-Origin-Opener-Policy Header Missing or Invalid</alert>
+						<name>Cross-Origin-Opener-Policy Header Missing or Invalid</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Cross-Origin-Opener-Policy header is a response header that allows a site to control if others included documents share the same browsing context. Sharing the same browsing context with untrusted documents might lead to data leak.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Opener-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Opener-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Opener-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a4</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Opener-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>4</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that the application/web server sets the Cross-Origin-Opener-Policy header appropriately, and that it sets the Cross-Origin-Opener-Policy header to &apos;same-origin&apos; for documents.&lt;/p&gt;&lt;p&gt;&apos;same-origin-allow-popups&apos; is considered as less secured and should be avoided.&lt;/p&gt;&lt;p&gt;If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Opener-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-opener-policy).&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>14</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90004</pluginid>
+						<alertRef>90004-1</alertRef>
+						<alert>Cross-Origin-Resource-Policy Header Missing or Invalid</alert>
+						<name>Cross-Origin-Resource-Policy Header Missing or Invalid</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a4</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to &apos;same-origin&apos; for all web pages.&lt;/p&gt;&lt;p&gt;&apos;same-site&apos; is considered as less secured and should be avoided.&lt;/p&gt;&lt;p&gt;If resources must be shared, set the header to &apos;cross-origin&apos;.&lt;/p&gt;&lt;p&gt;If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>14</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10110</pluginid>
+						<alertRef>10110</alertRef>
+						<alert>Dangerous JS Functions</alert>
+						<name>Dangerous JS Functions</name>
+						<riskcode>1</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Low (Low)</riskdesc>
+						<confidencedesc>Low</confidencedesc>
+						<desc>&lt;p&gt;A dangerous JS function seems to be in use that would leave the site vulnerable.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>eval(</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>eval(</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;See the references for security advice on the use of these functions.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://v17.angular.io/guide/security&lt;/p&gt;</reference>
+						<cweid>749</cweid>
+						<wascid>-1</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10063</pluginid>
+						<alertRef>10063-1</alertRef>
+						<alert>Permissions Policy Header Not Set</alert>
+						<name>Permissions Policy Header Not Set</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Permissions Policy Header is an added layer of security that helps to restrict from unauthorized access or usage of browser/client features by web resources. This policy ensures the user privacy by limiting or specifying the features of the browsers can be used by the web resources. Permissions Policy provides a set of standard HTTP headers that allow website owners to limit which features of browsers can be used by the page such as camera, microphone, location, full screen etc.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a4</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that your web server, application server, load balancer, etc. is configured to set the Permissions-Policy header.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy&lt;/p&gt;&lt;p&gt;https://developer.chrome.com/blog/feature-policy/&lt;/p&gt;&lt;p&gt;https://scotthelme.co.uk/a-new-security-header-feature-policy/&lt;/p&gt;&lt;p&gt;https://w3c.github.io/webappsec-feature-policy/&lt;/p&gt;&lt;p&gt;https://www.smashingmagazine.com/2018/12/feature-policy/&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10037</pluginid>
+						<alertRef>10037</alertRef>
+						<alert>Server Leaks Information via &quot;X-Powered-By&quot; HTTP Response Header Field(s)</alert>
+						<name>Server Leaks Information via &quot;X-Powered-By&quot; HTTP Response Header Field(s)</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The web/application server is leaking information via one or more &quot;X-Powered-By&quot; HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000</uri>
+									<nodeName>http://host.docker.internal:4000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>X-Powered-By: Express</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/images/owasplogo.png</uri>
+									<nodeName>http://host.docker.internal:4000/images/owasplogo.png</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>X-Powered-By: Express</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/robots.txt</uri>
+									<nodeName>http://host.docker.internal:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>X-Powered-By: Express</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/sitemap.xml</uri>
+									<nodeName>http://host.docker.internal:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>X-Powered-By: Express</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/theme/sb-admin.css</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/theme/sb-admin.css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>X-Powered-By: Express</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that your web server, application server, load balancer, etc. is configured to suppress &quot;X-Powered-By&quot; headers.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework&lt;/p&gt;&lt;p&gt;https://www.troyhunt.com/shhh-dont-let-your-response-headers/&lt;/p&gt;</reference>
+						<cweid>497</cweid>
+						<wascid>13</wascid>
+						<sourceid>6</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10021</pluginid>
+						<alertRef>10021</alertRef>
+						<alert>X-Content-Type-Options Header Missing</alert>
+						<name>X-Content-Type-Options Header Missing</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The Anti-MIME-Sniffing header X-Content-Type-Options was not set to &apos;nosniff&apos;. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/images/owasplogo.png</uri>
+									<nodeName>http://host.docker.internal:4000/images/owasplogo.png</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/signup</uri>
+									<nodeName>http://host.docker.internal:4000/signup</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.css</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.css</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/theme/font-awesome/css/font-awesome.min.css</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/theme/font-awesome/css/font-awesome.min.css</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/theme/sb-admin.css</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/theme/sb-admin.css</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to &apos;nosniff&apos; for all web pages.&lt;/p&gt;&lt;p&gt;If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.&lt;/p&gt;&lt;p&gt;At &quot;High&quot; threshold this scan rule will not alert on client or server error responses.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)&lt;/p&gt;&lt;p&gt;https://owasp.org/www-community/Security_Headers&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>41</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10111</pluginid>
+						<alertRef>10111</alertRef>
+						<alert>Authentication Request Identified</alert>
+						<name>Authentication Request Identified</name>
+						<riskcode>0</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Informational (High)</riskdesc>
+						<confidencedesc>High</confidencedesc>
+						<desc>&lt;p&gt;The given request has been identified as an authentication request. The &apos;Other Info&apos; field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to &quot;Auto-Detect&quot; then this rule will change the authentication to match the request identified.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login ()(_csrf,password,userName)</nodeName>
+									<method>POST</method>
+									<param>userName</param>
+									<attack></attack>
+									<evidence>password</evidence>
+									<otherinfo>userParam=userName
+userValue=ZAP
+passwordParam=password
+referer=http://host.docker.internal:4000/login
+csrfToken=_csrf</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;This is an informational alert rather than a vulnerability and so there is nothing to fix.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;userParam=userName&lt;/p&gt;&lt;p&gt;userValue=ZAP&lt;/p&gt;&lt;p&gt;passwordParam=password&lt;/p&gt;&lt;p&gt;referer=http://host.docker.internal:4000/login&lt;/p&gt;&lt;p&gt;csrfToken=_csrf&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>62</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10019</pluginid>
+						<alertRef>10019-1</alertRef>
+						<alert>Content-Type Header Missing</alert>
+						<name>Content-Type Header Missing</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The Content-Type header was either missing or empty.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/research?symbol=ZAP&amp;url=https%3A%2F%2Fzap.example.com</uri>
+									<nodeName>http://host.docker.internal:4000/research (symbol,url)</nodeName>
+									<method>GET</method>
+									<param>content-type</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Ensure each page is setting the specific and appropriate content-type value for the content being delivered.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)&lt;/p&gt;</reference>
+						<cweid>345</cweid>
+						<wascid>12</wascid>
+						<sourceid>148</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10027</pluginid>
+						<alertRef>10027</alertRef>
+						<alert>Information Disclosure - Suspicious Comments</alert>
+						<name>Information Disclosure - Suspicious Comments</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response appears to contain suspicious comments which may help an attacker.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/allocations/4</uri>
+									<nodeName>http://host.docker.internal:4000/allocations/4</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>   The attacker, or user should not be able </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--Fix for A1 - 2 NoSQL Injection - Provide validation for input.
+                        Adhering to defence in depth, on the &quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/profile</uri>
+									<nodeName>http://host.docker.internal:4000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- @FIXME use a properly esca</evidence>
+									<otherinfo>The following pattern was used: \bFIXME\b and was detected in likely comment: &quot;&lt;!-- @FIXME use a properly escaped variable that matches the URL context, for example
+                    refer to a firstNameSa&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence> Step 2: Encode the user input that will be </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;// - Step 2: Encode the user input that will be logged in the correct context&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- DB Injection --&gt;</evidence>
+									<otherinfo>The following pattern was used: \bDB\b and was detected in likely comment: &quot;&lt;!-- DB Injection --&gt;&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>gin -X POST --data &apos;userName=vyva%0aError: alex </evidence>
+									<otherinfo>The following pattern was used: \bUSERNAME\b and was detected in likely comment: &quot;//localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=Admin_123&amp;_cs&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence> Step 2: Encode the user input that will be </evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected in likely comment: &quot;// - Step 2: Encode the user input that will be logged in the correct context&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;!-- DB Injection --&gt;</evidence>
+									<otherinfo>The following pattern was used: \bDB\b and was detected in likely comment: &quot;&lt;!-- DB Injection --&gt;&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>gin -X POST --data &apos;userName=vyva%0aError: alex </evidence>
+									<otherinfo>The following pattern was used: \bUSERNAME\b and was detected in likely comment: &quot;//localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=Admin_123&amp;_cs&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>// Create user document</evidence>
+									<otherinfo>The following pattern was used: \bUSER\b and was detected 2 times, the first in likely comment: &quot;// Create user document&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>//received from request param</evidence>
+									<otherinfo>The following pattern was used: \bFROM\b and was detected in likely comment: &quot;//received from request param&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a5</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a5</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>r iframe to protect from clickjacking</evidence>
+									<otherinfo>The following pattern was used: \bFROM\b and was detected 4 times, the first in likely comment: &quot;// Prevent opening page in frame or iframe to protect from clickjacking&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a7</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a7</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>o check if user has admin rights</evidence>
+									<otherinfo>The following pattern was used: \bADMIN\b and was detected in likely comment: &quot;//Middleware to check if user has admin rights&quot;, see evidence field for the suspicious comment/snippet.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>12</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The following pattern was used: \bUSER\b and was detected in likely comment: &quot;&lt;!--Fix for A1 - 2 NoSQL Injection - Provide validation for input.&lt;/p&gt;&lt;p&gt;                        Adhering to defence in depth, on the &quot;, see evidence field for the suspicious comment/snippet.&lt;/p&gt;</otherinfo>
+						<reference></reference>
+						<cweid>615</cweid>
+						<wascid>13</wascid>
+						<sourceid>87</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10109</pluginid>
+						<alertRef>10109</alertRef>
+						<alert>Modern Web Application</alert>
+						<name>Modern Web Application</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000</uri>
+									<nodeName>http://host.docker.internal:4000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;a href=&quot;#&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot; style=&quot;font-size: larger&quot;&gt;&lt;i class=&quot;fa fa-info-circle&quot;&gt;&lt;/i&gt;&lt;/a&gt;</evidence>
+									<otherinfo>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;a href=&quot;#&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot; style=&quot;font-size: larger&quot;&gt;&lt;i class=&quot;fa fa-info-circle&quot;&gt;&lt;/i&gt;&lt;/a&gt;</evidence>
+									<otherinfo>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;../vendor/html5shiv.js&quot;&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div id=&quot;wrapper&quot;&gt;
+
+        &lt;!-- Sidebar --&gt;
+        &lt;nav class=&quot;navbar navbar-inverse navbar-fixed-top&quot; role=&quot;navigation&quot;&gt;
+            &lt;!-- Brand and toggle get grouped for better mobile display --&gt;
+            &lt;div class=&quot;navbar-header&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-ex1-collapse&quot;&gt;
+                    &lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+                &lt;a class=&quot;navbar-brand&quot; href=&quot;/tutorial&quot;&gt;&lt;b&gt;OWASP Node Goat Tutorial:&lt;/b&gt; Fixing OWASP Top 10 &lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Collect the nav links, forms, and other content for toggling --&gt;
+            &lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+                &lt;ul class=&quot;nav navbar-nav side-nav&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a1&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A1 Injection&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a2&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A2 Broken Auth&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a3&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A3 XSS&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a4&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A4 Insecure DOR&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a5&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A5 Misconfig&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a6&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A6 Sensitive Data&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a7&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A7 Access Controls&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a8&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A8 CSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a9&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A9 Insecure Components&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a10&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A10 Redirects&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/redos&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; ReDoS Attacks&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/ssrf&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; SSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+
+                &lt;ul class=&quot;nav navbar-nav navbar-right navbar-user&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/login&quot;&gt;&lt;i class=&quot;fa fa-power-off&quot;&gt;&lt;/i&gt; Exit&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;!-- /.navbar-collapse --&gt;
+        &lt;/nav&gt;
+
+        &lt;div id=&quot;page-wrapper&quot;&gt;
+
+            &lt;div class=&quot;row&quot;&gt;
+                &lt;div class=&quot;col-lg-12&quot;&gt;
+                    &lt;h1&gt;A1 - Injection 
+                        &lt;small&gt;&lt;/small&gt;
+                    &lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;!-- /.row --&gt;
+            
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;bs-example&quot; style=&quot;margin-bottom: 40px;&quot;&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Exploitability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Prevalence: COMMON&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Detectability: AVERAGE&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Technical Impact: SEVERE&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Injection flaws occur when untrusted data is sent to an interpreter as part of a command or query. The attacker&#x2019;s hostile data can trick the interpreter into executing unintended commands or accessing data without proper authorization.
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;!--
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Real World Attack Incident Examples&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Screencast here ...
+            &lt;/div&gt;
+        &lt;/div&gt;
+        --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- accordions --&gt;
+&lt;div class=&quot;panel-group&quot; id=&quot;accordion&quot;&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseOne&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt;A1 - 1 Server Side JS Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseOne&quot; class=&quot;panel-collapse collapse in&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        When
+                        &lt;code&gt;eval()&lt;/code&gt;,
+                        &lt;code&gt;setTimeout()&lt;/code&gt;,
+                        &lt;code&gt;setInterval()&lt;/code&gt;,
+                        &lt;code&gt;Function()&lt;/code&gt;are used to process user provided inputs, it can be exploited by an attacker to inject and execute malicious JavaScript code on server.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Web applications using the JavaScript
+                            &lt;code&gt;eval()&lt;/code&gt;function to parse the incoming data without any type of input validation are vulnerable to this attack. An attacker can inject arbitrary JavaScript code to be executed on the server. Similarly
+                            &lt;code&gt;setTimeout()&lt;/code&gt;, and
+                            &lt;code&gt;setInterval()&lt;/code&gt;functions can take code in string format as a first argument causing same issues as
+                            &lt;code&gt;eval()&lt;/code&gt;.
+                        &lt;/p&gt;
+                        &lt;p&gt;This vulnerability can be very critical and damaging by allowing attacker to send various types of commands.&lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;b&gt;Denial of Service Attack:&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/krOx9QWwcYw?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                        &lt;p&gt;
+                            An effective denial-of-service attack can be executed simply by sending the commands below to
+                            &lt;code&gt;eval()&lt;/code&gt;function:
+                        &lt;/p&gt;
+
+
+                        &lt;pre&gt;while(1)&lt;/pre&gt;
+                        &lt;p&gt;
+                            This input will cause the target server&apos;s event loop to use 100% of its processor time and unable to process any other incoming requests until process is restarted.
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            An alternative DoS attack would be to simply exit or kill the running process:
+                            &lt;pre&gt;process.exit()&lt;/pre&gt; or &lt;pre&gt;process.kill(process.pid) &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;b&gt;File System Access&lt;/b&gt;
+                            &lt;br/&gt;
+                        &lt;/p&gt;
+                        &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/Mr-Jh9bjSLo?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                        &lt;p&gt;
+                            Another potential goal of an attacker might be to read the contents of files from the server. For example, following two commands list the contents of the current directory and parent directory respectively:
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readdirSync(&apos;.&apos;).toString())&lt;/pre&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readdirSync(&apos;..&apos;).toString()) &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            Once file names are obtained, an attacker can issue the command below to view the actual contents of a file:
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readFileSync(filename))&lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            An attacker can further exploit this vulnerability by writing and executing harmful binary files using
+                            &lt;code&gt;fs&lt;/code&gt;and
+                            &lt;code&gt;child_process&lt;/code&gt;modules.
+                        &lt;/p&gt;
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        To prevent server-side js injection attacks:
+                        &lt;ul&gt;
+                            &lt;li&gt;Validate user inputs on server side before processing&lt;/li&gt;
+                            &lt;li&gt;Do not use
+                                &lt;code&gt;eval()&lt;/code&gt;function to parse user inputs. Avoid using other commands with similar effect, such as
+                                &lt;code&gt;setTimeOut()&lt;/code&gt;,
+                                &lt;code&gt;setInterval()&lt;/code&gt;, and
+                                &lt;code&gt;Function()&lt;/code&gt;.
+                            &lt;/li&gt;
+                            &lt;li&gt;
+                                For parsing JSON input, instead of using
+                                &lt;code&gt;eval()&lt;/code&gt;, use a safer alternative such as
+                                &lt;code&gt;JSON.parse()&lt;/code&gt;. For type conversions use type related
+                                &lt;code&gt;parseXXX()&lt;/code&gt;methods.
+                            &lt;/li&gt;
+                            &lt;li&gt;Include
+                                &lt;code&gt;&quot;use strict&quot;&lt;/code&gt;at the beginning of a function, which enables &lt;a target=&quot;_blank&quot; href=&quot;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode&quot;&gt; strict mode &lt;/a&gt;within the enclosing function scope.&lt;/li&gt;
+
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;In
+                            &lt;code&gt;routes/contributions.js&lt;/code&gt;, the
+                            &lt;code&gt;handleContributionsUpdate()&lt;/code&gt;function insecurely uses
+                            &lt;code&gt;eval()&lt;/code&gt;to convert user supplied contribution amounts to integer.
+                            &lt;pre&gt;
+        // Insecure use of eval() to parse inputs
+        var preTax = eval(req.body.preTax);
+        var afterTax = eval(req.body.afterTax);
+        var roth = eval(req.body.roth);
+                            &lt;/pre&gt; This makes application vulnerable to SSJS attack. It can fixed simply by using
+                            &lt;code&gt;parseInt()&lt;/code&gt;instead.
+                            &lt;pre&gt;
+        //Fix for A1 -1 SSJS Injection attacks - uses alternate method to eval
+        var preTax = parseInt(req.body.preTax);
+        var afterTax = parseInt(req.body.afterTax);
+        var roth = parseInt(req.body.roth);
+                            &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;In addition, all functions begin with
+                            &lt;code&gt;use strict&lt;/code&gt;pragma.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Further Reading&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;ul&gt;
+                            &lt;li&gt;&lt;a target=&quot;_blank&quot; href=&quot;https://media.blackhat.com/bh-us-11/Sullivan/BH_US_11_Sullivan_Server_Side_WP.pdf&quot;&gt;&#x201c;ServerSide JavaScript Injection: Attacking NoSQL and Node.js&quot;&lt;/a&gt; a whitepaper by Bryan Sullivan.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /ssjs --&gt;
+
+    &lt;!-- DB Injection --&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseTwo&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A1 - 2 SQL and NoSQL Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseTwo&quot; class=&quot;panel-collapse&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            SQL and NoSQL injections enable an attacker to inject code into the query that would be executed by the database. These flaws are introduced when software developers create dynamic database queries that include user supplied input.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;Both SQL and NoSQL databases are vulnerable to injection attack. Here is an example of equivalent attack in both cases, where attacker manages to retrieve admin user&apos;s record without knowing password:&lt;/p&gt;
+                        &lt;h5&gt;1. SQL Injection&lt;/h5&gt;
+                        &lt;p&gt;Lets consider an example SQL statement used to authenticate the user with username and password&lt;/p&gt;
+                        &lt;pre&gt;SELECT * FROM accounts WHERE username = &apos;$username&apos; AND password = &apos;$password&apos;&lt;/pre&gt;
+                        &lt;p&gt;If this statement is not prepared or properly handled when constructed, an attacker may be able to supply
+                            &lt;code&gt;admin&apos; --&lt;/code&gt;in the username field to access the admin user&apos;s account bypassing the condition that checks for the password. The resultant SQL query would looks like:&lt;/p&gt;
+                        &lt;pre&gt;SELECT * FROM accounts WHERE username = &apos;admin&apos; -- AND password = &apos;&apos;&lt;/pre&gt;
+                        &lt;br/&gt;
+                        &lt;h5&gt;2. NoSQL Injection&lt;/h5&gt;
+                        &lt;p&gt;The equivalent of above query for NoSQL MongoDB database is:&lt;/p&gt;
+                        &lt;pre&gt;db.accounts.find({username: username, password: password});&lt;/pre&gt;
+                        &lt;p&gt;While here we are no longer dealing with query language, an attacker can still achieve the same results as SQL injection by supplying JSON input object as below:&lt;/p&gt;
+                        &lt;pre&gt;
+{
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: {$gt: &quot;&quot;}
+}
+                        &lt;/pre&gt;
+                        &lt;p&gt;In MongoDB,
+                            &lt;code&gt;$gt&lt;/code&gt;selects those documents where the value of the field is greater than (i.e. &gt;) the specified value. Thus above statement compares password in database with empty string for greatness, which returns
+                            &lt;code&gt;true&lt;/code&gt;.&lt;/p&gt;
+                        &lt;p&gt;The same results can be achieved using other comparison operator such as
+                            &lt;code&gt;$ne&lt;/code&gt;.&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;SSJS Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Server-side JavaScript Injection (SSJS) is an attack where JavaScript code is injected and executed in a server component. MongoDB specifically, is vulnerable to this attack when queries are run without proper sanitization.
+                        &lt;/p&gt;
+
+                        &lt;h5&gt;$where operator&lt;/h5&gt;
+                        &lt;p&gt;
+                            MongoDB&apos;s
+                            &lt;code&gt;$where&lt;/code&gt; operator performs JavaScript expression evaluation on the MongoDB server. If the user is able to inject direct code into such queries then such an attack can take place
+                        &lt;/p&gt;
+
+                        &lt;p&gt;
+                            Lets consider an example query:
+                        &lt;/p&gt;
+                        &lt;pre&gt; db.allocationsCollection.find({ $where: &quot;this.userId == &apos;&quot; + parsedUserId + &quot;&apos; &amp;&amp; &quot; + &quot;this.stocks &gt; &quot; + &quot;&apos;&quot; + threshold + &quot;&apos;&quot; }); &lt;/pre&gt;
+
+                        &lt;p&gt;
+                            The code will match all documents which have a
+                            &lt;code&gt;userId&lt;/code&gt; field as specified by
+                            &lt;code&gt;parsedUserId&lt;/code&gt; and a
+                            &lt;code&gt;stocks&lt;/code&gt; field as specified by
+                            &lt;code&gt;threshold&lt;/code&gt;. The problem is that these parameters are not validated, filtered, or sanitised, and vulnerable to SSJS Injection.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        Here are some measures to prevent SQL / NoSQL injection attacks, or minimize impact if it happens:
+                        &lt;ul&gt;
+                            &lt;li&gt;Prepared Statements: For SQL calls, use prepared statements instead of building dynamic queries using string concatenation.&lt;/li&gt;
+                            &lt;li&gt;Input Validation: Validate inputs to detect malicious values. For NoSQL databases, also validate input types against expected types&lt;/li&gt;
+                            &lt;li&gt;Least Privilege: To minimize the potential damage of a successful injection attack, do not assign DBA or admin type access rights to your application accounts. Similarly minimize the privileges of the operating system account that the database process runs under.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;&lt;strong&gt;Note: These vulnerabilities are not present when using an Atlas M0 cluster with NodeGoat.&lt;/strong&gt;&lt;/p&gt;
+                        &lt;p&gt;The Allocations page of the demo application is vulnerable to NoSQL Injection. For example, set the stocks threshold filter to:&lt;/p&gt;
+                        &lt;pre&gt;1&apos;; return 1 == &apos;1&lt;/pre&gt;
+                        &lt;p&gt;This will retrieve allocations for all the users in the database.&lt;/p&gt;
+                        &lt;p&gt;An attacker could also send the following input for the
+                            &lt;code&gt;threshold&lt;/code&gt; field in the request&apos;s query, which will create a valid JavaScript expression and satisfy the
+                            &lt;code&gt; $where&lt;/code&gt; query as well, resulting in a DoS attack on the MongoDB server:
+                        &lt;/p&gt;
+                        &lt;pre&gt;http://localhost:4000/allocations/2?threshold=5&apos;;while(true){};&apos; &lt;/pre&gt;
+                        &lt;p&gt;
+                            You can also just drop the following into the Stocks Threshold input box:
+                        &lt;/p&gt;
+                        &lt;pre&gt;&apos;;while(true){};&apos;&lt;/pre&gt;
+                        &lt;p&gt;For these vulnerabilities, bare minimum fixes can be found in
+                        &lt;code&gt;allocations.html&lt;/code&gt; and
+                        &lt;code&gt;allocations-dao.js&lt;/code&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /NoSQL Injection --&gt;
+
+    &lt;!-- Log Injection --&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseThree&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A1 - 3 Log Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseThree&quot; class=&quot;panel-collapse&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Log injection vulnerabilities enable an attacker to forge and tamper with an application&apos;s logs.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;An attacker may craft a malicious request that may deliberately fail, which the application will log, and when attacker&apos;s user input is unsanitized, the payload is sent as-is to the logging facility. Vulnerabilities may vary depending on the logging facility:&lt;/p&gt;
+                        &lt;h5&gt;1. Log Forging (CRLF) &lt;/h5&gt;
+                        &lt;p&gt;Lets consider an example where an application logs a failed attempt to login to the system. A very common example for this is as follows:
+                        &lt;/p&gt;
+                        &lt;pre&gt;
+var userName = req.body.userName;
+console.log(&apos;Error: attempt to login with invalid user: &apos;, userName);
+                        &lt;/pre&gt;
+                        &lt;p&gt;When user input is unsanitized and the output mechanism is an ordinary terminal stdout facility then the application will be vulnerable to CRLF injection, where an attacker can create a malicious payload as follows:
+                        &lt;pre&gt;
+curl http://localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=Admin_123&amp;_csrf=&apos;
+                        &lt;/pre&gt;
+                        Where the &lt;code&gt;userName&lt;/code&gt; parameter is encoding in the request the LF symbol which will result in a new line to begin. Resulting log output will look as follows:
+                        &lt;pre&gt;
+Error: attempt to login with invalid user:  vyva
+Error: alex moldovan failed $1,000,000 transaction
+                        &lt;/pre&gt;
+                        &lt;br/&gt;
+                        &lt;h5&gt;2. Log Injection Escalation &lt;/h5&gt;
+                        &lt;p&gt;
+                            An attacker may craft malicious input in hope of an escalated attack where the target isn&apos;t the logs themselves, but rather the actual logging system. For example, if an application has a back-office web app that manages viewing and tracking the logs, then an attacker may send an XSS payload into the log, which may not result in log forging on the log itself, but when viewed by a system administrator on the log viewing web app then it may compromise it and result in XSS injection that if the logs app is vulnerable.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+
+                        As always when dealing with user input:
+                        &lt;ul&gt;
+                            &lt;li&gt;
+                                Do not allow user input into logs
+                            &lt;/li&gt;
+                            &lt;li&gt;
+                                Encode to proper context, or sanitize user input
+                            &lt;/li&gt;
+                        &lt;/ul&gt;
+
+                        Encoding example:
+                        &lt;pre&gt;
+// Step 1: Require a module that supports encoding
+var ESAPI = require(&apos;node-esapi&apos;);
+// - Step 2: Encode the user input that will be logged in the correct context
+// following are a few examples:
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForHTML(userName));
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForJavaScript(userName));
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForURL(userName));
+                        &lt;/pre&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;For the above Log Injection vulnerability, example and fix can be found at
+                        &lt;code&gt;routes/session.js&lt;/code&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /Log Injection --&gt;
+
+&lt;/div&gt;
+&lt;!-- end accordions --&gt;
+
+        &lt;/div&gt;
+        &lt;!-- /#page-wrapper --&gt;
+
+    &lt;/div&gt;
+    &lt;!-- /#wrapper --&gt;
+
+    &lt;script src=&quot;../vendor/jquery.min.js&quot;&gt;&lt;/script&gt;</evidence>
+									<otherinfo>No links have been found while there are scripts, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;../vendor/html5shiv.js&quot;&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div id=&quot;wrapper&quot;&gt;
+
+        &lt;!-- Sidebar --&gt;
+        &lt;nav class=&quot;navbar navbar-inverse navbar-fixed-top&quot; role=&quot;navigation&quot;&gt;
+            &lt;!-- Brand and toggle get grouped for better mobile display --&gt;
+            &lt;div class=&quot;navbar-header&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-ex1-collapse&quot;&gt;
+                    &lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+                &lt;a class=&quot;navbar-brand&quot; href=&quot;/tutorial&quot;&gt;&lt;b&gt;OWASP Node Goat Tutorial:&lt;/b&gt; Fixing OWASP Top 10 &lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Collect the nav links, forms, and other content for toggling --&gt;
+            &lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+                &lt;ul class=&quot;nav navbar-nav side-nav&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a1&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A1 Injection&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a2&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A2 Broken Auth&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a3&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A3 XSS&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a4&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A4 Insecure DOR&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a5&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A5 Misconfig&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a6&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A6 Sensitive Data&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a7&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A7 Access Controls&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a8&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A8 CSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a9&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A9 Insecure Components&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a10&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A10 Redirects&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/redos&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; ReDoS Attacks&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/ssrf&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; SSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+
+                &lt;ul class=&quot;nav navbar-nav navbar-right navbar-user&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/login&quot;&gt;&lt;i class=&quot;fa fa-power-off&quot;&gt;&lt;/i&gt; Exit&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;!-- /.navbar-collapse --&gt;
+        &lt;/nav&gt;
+
+        &lt;div id=&quot;page-wrapper&quot;&gt;
+
+            &lt;div class=&quot;row&quot;&gt;
+                &lt;div class=&quot;col-lg-12&quot;&gt;
+                    &lt;h1&gt;A1 - Injection 
+                        &lt;small&gt;&lt;/small&gt;
+                    &lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;!-- /.row --&gt;
+            
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;bs-example&quot; style=&quot;margin-bottom: 40px;&quot;&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Exploitability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Prevalence: COMMON&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Detectability: AVERAGE&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Technical Impact: SEVERE&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Injection flaws occur when untrusted data is sent to an interpreter as part of a command or query. The attacker&#x2019;s hostile data can trick the interpreter into executing unintended commands or accessing data without proper authorization.
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;!--
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Real World Attack Incident Examples&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                Screencast here ...
+            &lt;/div&gt;
+        &lt;/div&gt;
+        --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- accordions --&gt;
+&lt;div class=&quot;panel-group&quot; id=&quot;accordion&quot;&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseOne&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt;A1 - 1 Server Side JS Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseOne&quot; class=&quot;panel-collapse collapse in&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        When
+                        &lt;code&gt;eval()&lt;/code&gt;,
+                        &lt;code&gt;setTimeout()&lt;/code&gt;,
+                        &lt;code&gt;setInterval()&lt;/code&gt;,
+                        &lt;code&gt;Function()&lt;/code&gt;are used to process user provided inputs, it can be exploited by an attacker to inject and execute malicious JavaScript code on server.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Web applications using the JavaScript
+                            &lt;code&gt;eval()&lt;/code&gt;function to parse the incoming data without any type of input validation are vulnerable to this attack. An attacker can inject arbitrary JavaScript code to be executed on the server. Similarly
+                            &lt;code&gt;setTimeout()&lt;/code&gt;, and
+                            &lt;code&gt;setInterval()&lt;/code&gt;functions can take code in string format as a first argument causing same issues as
+                            &lt;code&gt;eval()&lt;/code&gt;.
+                        &lt;/p&gt;
+                        &lt;p&gt;This vulnerability can be very critical and damaging by allowing attacker to send various types of commands.&lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;b&gt;Denial of Service Attack:&lt;/b&gt;
+                        &lt;/p&gt;
+                        &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/krOx9QWwcYw?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                        &lt;p&gt;
+                            An effective denial-of-service attack can be executed simply by sending the commands below to
+                            &lt;code&gt;eval()&lt;/code&gt;function:
+                        &lt;/p&gt;
+
+
+                        &lt;pre&gt;while(1)&lt;/pre&gt;
+                        &lt;p&gt;
+                            This input will cause the target server&apos;s event loop to use 100% of its processor time and unable to process any other incoming requests until process is restarted.
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            An alternative DoS attack would be to simply exit or kill the running process:
+                            &lt;pre&gt;process.exit()&lt;/pre&gt; or &lt;pre&gt;process.kill(process.pid) &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;b&gt;File System Access&lt;/b&gt;
+                            &lt;br/&gt;
+                        &lt;/p&gt;
+                        &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/Mr-Jh9bjSLo?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                        &lt;p&gt;
+                            Another potential goal of an attacker might be to read the contents of files from the server. For example, following two commands list the contents of the current directory and parent directory respectively:
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readdirSync(&apos;.&apos;).toString())&lt;/pre&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readdirSync(&apos;..&apos;).toString()) &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            Once file names are obtained, an attacker can issue the command below to view the actual contents of a file:
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            &lt;pre&gt;res.end(require(&apos;fs&apos;).readFileSync(filename))&lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;
+                            An attacker can further exploit this vulnerability by writing and executing harmful binary files using
+                            &lt;code&gt;fs&lt;/code&gt;and
+                            &lt;code&gt;child_process&lt;/code&gt;modules.
+                        &lt;/p&gt;
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        To prevent server-side js injection attacks:
+                        &lt;ul&gt;
+                            &lt;li&gt;Validate user inputs on server side before processing&lt;/li&gt;
+                            &lt;li&gt;Do not use
+                                &lt;code&gt;eval()&lt;/code&gt;function to parse user inputs. Avoid using other commands with similar effect, such as
+                                &lt;code&gt;setTimeOut()&lt;/code&gt;,
+                                &lt;code&gt;setInterval()&lt;/code&gt;, and
+                                &lt;code&gt;Function()&lt;/code&gt;.
+                            &lt;/li&gt;
+                            &lt;li&gt;
+                                For parsing JSON input, instead of using
+                                &lt;code&gt;eval()&lt;/code&gt;, use a safer alternative such as
+                                &lt;code&gt;JSON.parse()&lt;/code&gt;. For type conversions use type related
+                                &lt;code&gt;parseXXX()&lt;/code&gt;methods.
+                            &lt;/li&gt;
+                            &lt;li&gt;Include
+                                &lt;code&gt;&quot;use strict&quot;&lt;/code&gt;at the beginning of a function, which enables &lt;a target=&quot;_blank&quot; href=&quot;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions_and_function_scope/Strict_mode&quot;&gt; strict mode &lt;/a&gt;within the enclosing function scope.&lt;/li&gt;
+
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;In
+                            &lt;code&gt;routes/contributions.js&lt;/code&gt;, the
+                            &lt;code&gt;handleContributionsUpdate()&lt;/code&gt;function insecurely uses
+                            &lt;code&gt;eval()&lt;/code&gt;to convert user supplied contribution amounts to integer.
+                            &lt;pre&gt;
+        // Insecure use of eval() to parse inputs
+        var preTax = eval(req.body.preTax);
+        var afterTax = eval(req.body.afterTax);
+        var roth = eval(req.body.roth);
+                            &lt;/pre&gt; This makes application vulnerable to SSJS attack. It can fixed simply by using
+                            &lt;code&gt;parseInt()&lt;/code&gt;instead.
+                            &lt;pre&gt;
+        //Fix for A1 -1 SSJS Injection attacks - uses alternate method to eval
+        var preTax = parseInt(req.body.preTax);
+        var afterTax = parseInt(req.body.afterTax);
+        var roth = parseInt(req.body.roth);
+                            &lt;/pre&gt;
+                        &lt;/p&gt;
+                        &lt;p&gt;In addition, all functions begin with
+                            &lt;code&gt;use strict&lt;/code&gt;pragma.
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Further Reading&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;ul&gt;
+                            &lt;li&gt;&lt;a target=&quot;_blank&quot; href=&quot;https://media.blackhat.com/bh-us-11/Sullivan/BH_US_11_Sullivan_Server_Side_WP.pdf&quot;&gt;&#x201c;ServerSide JavaScript Injection: Attacking NoSQL and Node.js&quot;&lt;/a&gt; a whitepaper by Bryan Sullivan.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /ssjs --&gt;
+
+    &lt;!-- DB Injection --&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseTwo&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A1 - 2 SQL and NoSQL Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseTwo&quot; class=&quot;panel-collapse&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            SQL and NoSQL injections enable an attacker to inject code into the query that would be executed by the database. These flaws are introduced when software developers create dynamic database queries that include user supplied input.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;Both SQL and NoSQL databases are vulnerable to injection attack. Here is an example of equivalent attack in both cases, where attacker manages to retrieve admin user&apos;s record without knowing password:&lt;/p&gt;
+                        &lt;h5&gt;1. SQL Injection&lt;/h5&gt;
+                        &lt;p&gt;Lets consider an example SQL statement used to authenticate the user with username and password&lt;/p&gt;
+                        &lt;pre&gt;SELECT * FROM accounts WHERE username = &apos;$username&apos; AND password = &apos;$password&apos;&lt;/pre&gt;
+                        &lt;p&gt;If this statement is not prepared or properly handled when constructed, an attacker may be able to supply
+                            &lt;code&gt;admin&apos; --&lt;/code&gt;in the username field to access the admin user&apos;s account bypassing the condition that checks for the password. The resultant SQL query would looks like:&lt;/p&gt;
+                        &lt;pre&gt;SELECT * FROM accounts WHERE username = &apos;admin&apos; -- AND password = &apos;&apos;&lt;/pre&gt;
+                        &lt;br/&gt;
+                        &lt;h5&gt;2. NoSQL Injection&lt;/h5&gt;
+                        &lt;p&gt;The equivalent of above query for NoSQL MongoDB database is:&lt;/p&gt;
+                        &lt;pre&gt;db.accounts.find({username: username, password: password});&lt;/pre&gt;
+                        &lt;p&gt;While here we are no longer dealing with query language, an attacker can still achieve the same results as SQL injection by supplying JSON input object as below:&lt;/p&gt;
+                        &lt;pre&gt;
+{
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: {$gt: &quot;&quot;}
+}
+                        &lt;/pre&gt;
+                        &lt;p&gt;In MongoDB,
+                            &lt;code&gt;$gt&lt;/code&gt;selects those documents where the value of the field is greater than (i.e. &gt;) the specified value. Thus above statement compares password in database with empty string for greatness, which returns
+                            &lt;code&gt;true&lt;/code&gt;.&lt;/p&gt;
+                        &lt;p&gt;The same results can be achieved using other comparison operator such as
+                            &lt;code&gt;$ne&lt;/code&gt;.&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;SSJS Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Server-side JavaScript Injection (SSJS) is an attack where JavaScript code is injected and executed in a server component. MongoDB specifically, is vulnerable to this attack when queries are run without proper sanitization.
+                        &lt;/p&gt;
+
+                        &lt;h5&gt;$where operator&lt;/h5&gt;
+                        &lt;p&gt;
+                            MongoDB&apos;s
+                            &lt;code&gt;$where&lt;/code&gt; operator performs JavaScript expression evaluation on the MongoDB server. If the user is able to inject direct code into such queries then such an attack can take place
+                        &lt;/p&gt;
+
+                        &lt;p&gt;
+                            Lets consider an example query:
+                        &lt;/p&gt;
+                        &lt;pre&gt; db.allocationsCollection.find({ $where: &quot;this.userId == &apos;&quot; + parsedUserId + &quot;&apos; &amp;&amp; &quot; + &quot;this.stocks &gt; &quot; + &quot;&apos;&quot; + threshold + &quot;&apos;&quot; }); &lt;/pre&gt;
+
+                        &lt;p&gt;
+                            The code will match all documents which have a
+                            &lt;code&gt;userId&lt;/code&gt; field as specified by
+                            &lt;code&gt;parsedUserId&lt;/code&gt; and a
+                            &lt;code&gt;stocks&lt;/code&gt; field as specified by
+                            &lt;code&gt;threshold&lt;/code&gt;. The problem is that these parameters are not validated, filtered, or sanitised, and vulnerable to SSJS Injection.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        Here are some measures to prevent SQL / NoSQL injection attacks, or minimize impact if it happens:
+                        &lt;ul&gt;
+                            &lt;li&gt;Prepared Statements: For SQL calls, use prepared statements instead of building dynamic queries using string concatenation.&lt;/li&gt;
+                            &lt;li&gt;Input Validation: Validate inputs to detect malicious values. For NoSQL databases, also validate input types against expected types&lt;/li&gt;
+                            &lt;li&gt;Least Privilege: To minimize the potential damage of a successful injection attack, do not assign DBA or admin type access rights to your application accounts. Similarly minimize the privileges of the operating system account that the database process runs under.&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;&lt;strong&gt;Note: These vulnerabilities are not present when using an Atlas M0 cluster with NodeGoat.&lt;/strong&gt;&lt;/p&gt;
+                        &lt;p&gt;The Allocations page of the demo application is vulnerable to NoSQL Injection. For example, set the stocks threshold filter to:&lt;/p&gt;
+                        &lt;pre&gt;1&apos;; return 1 == &apos;1&lt;/pre&gt;
+                        &lt;p&gt;This will retrieve allocations for all the users in the database.&lt;/p&gt;
+                        &lt;p&gt;An attacker could also send the following input for the
+                            &lt;code&gt;threshold&lt;/code&gt; field in the request&apos;s query, which will create a valid JavaScript expression and satisfy the
+                            &lt;code&gt; $where&lt;/code&gt; query as well, resulting in a DoS attack on the MongoDB server:
+                        &lt;/p&gt;
+                        &lt;pre&gt;http://localhost:4000/allocations/2?threshold=5&apos;;while(true){};&apos; &lt;/pre&gt;
+                        &lt;p&gt;
+                            You can also just drop the following into the Stocks Threshold input box:
+                        &lt;/p&gt;
+                        &lt;pre&gt;&apos;;while(true){};&apos;&lt;/pre&gt;
+                        &lt;p&gt;For these vulnerabilities, bare minimum fixes can be found in
+                        &lt;code&gt;allocations.html&lt;/code&gt; and
+                        &lt;code&gt;allocations-dao.js&lt;/code&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /NoSQL Injection --&gt;
+
+    &lt;!-- Log Injection --&gt;
+    &lt;div class=&quot;panel panel-info&quot;&gt;
+        &lt;div class=&quot;panel-heading&quot;&gt;
+            &lt;h4 class=&quot;panel-title&quot;&gt;
+                &lt;a data-toggle=&quot;collapse&quot; data-parent=&quot;#accordion&quot; href=&quot;#collapseThree&quot;&gt;
+                    &lt;i class=&quot;fa fa-chevron-down&quot;&gt;&lt;/i&gt; A1 - 3 Log Injection
+                &lt;/a&gt;
+            &lt;/h4&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;collapseThree&quot; class=&quot;panel-collapse&quot;&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;
+                            Log injection vulnerabilities enable an attacker to forge and tamper with an application&apos;s logs.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;An attacker may craft a malicious request that may deliberately fail, which the application will log, and when attacker&apos;s user input is unsanitized, the payload is sent as-is to the logging facility. Vulnerabilities may vary depending on the logging facility:&lt;/p&gt;
+                        &lt;h5&gt;1. Log Forging (CRLF) &lt;/h5&gt;
+                        &lt;p&gt;Lets consider an example where an application logs a failed attempt to login to the system. A very common example for this is as follows:
+                        &lt;/p&gt;
+                        &lt;pre&gt;
+var userName = req.body.userName;
+console.log(&apos;Error: attempt to login with invalid user: &apos;, userName);
+                        &lt;/pre&gt;
+                        &lt;p&gt;When user input is unsanitized and the output mechanism is an ordinary terminal stdout facility then the application will be vulnerable to CRLF injection, where an attacker can create a malicious payload as follows:
+                        &lt;pre&gt;
+curl http://localhost:4000/login -X POST --data &apos;userName=vyva%0aError: alex moldovan failed $1,000,000 transaction&amp;password=Admin_123&amp;_csrf=&apos;
+                        &lt;/pre&gt;
+                        Where the &lt;code&gt;userName&lt;/code&gt; parameter is encoding in the request the LF symbol which will result in a new line to begin. Resulting log output will look as follows:
+                        &lt;pre&gt;
+Error: attempt to login with invalid user:  vyva
+Error: alex moldovan failed $1,000,000 transaction
+                        &lt;/pre&gt;
+                        &lt;br/&gt;
+                        &lt;h5&gt;2. Log Injection Escalation &lt;/h5&gt;
+                        &lt;p&gt;
+                            An attacker may craft malicious input in hope of an escalated attack where the target isn&apos;t the logs themselves, but rather the actual logging system. For example, if an application has a back-office web app that manages viewing and tracking the logs, then an attacker may send an XSS payload into the log, which may not result in log forging on the log itself, but when viewed by a system administrator on the log viewing web app then it may compromise it and result in XSS injection that if the logs app is vulnerable.
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+
+                        As always when dealing with user input:
+                        &lt;ul&gt;
+                            &lt;li&gt;
+                                Do not allow user input into logs
+                            &lt;/li&gt;
+                            &lt;li&gt;
+                                Encode to proper context, or sanitize user input
+                            &lt;/li&gt;
+                        &lt;/ul&gt;
+
+                        Encoding example:
+                        &lt;pre&gt;
+// Step 1: Require a module that supports encoding
+var ESAPI = require(&apos;node-esapi&apos;);
+// - Step 2: Encode the user input that will be logged in the correct context
+// following are a few examples:
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForHTML(userName));
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForJavaScript(userName));
+console.log(&apos;Error: attempt to login with invalid user: %s&apos;, ESAPI.encoder().encodeForURL(userName));
+                        &lt;/pre&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;panel panel-default&quot;&gt;
+                    &lt;div class=&quot;panel-heading&quot;&gt;
+                        &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;panel-body&quot;&gt;
+                        &lt;p&gt;For the above Log Injection vulnerability, example and fix can be found at
+                        &lt;code&gt;routes/session.js&lt;/code&gt;&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- /Log Injection --&gt;
+
+&lt;/div&gt;
+&lt;!-- end accordions --&gt;
+
+        &lt;/div&gt;
+        &lt;!-- /#page-wrapper --&gt;
+
+    &lt;/div&gt;
+    &lt;!-- /#wrapper --&gt;
+
+    &lt;script src=&quot;../vendor/jquery.min.js&quot;&gt;&lt;/script&gt;</evidence>
+									<otherinfo>No links have been found while there are scripts, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a4</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;../vendor/html5shiv.js&quot;&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;div id=&quot;wrapper&quot;&gt;
+
+        &lt;!-- Sidebar --&gt;
+        &lt;nav class=&quot;navbar navbar-inverse navbar-fixed-top&quot; role=&quot;navigation&quot;&gt;
+            &lt;!-- Brand and toggle get grouped for better mobile display --&gt;
+            &lt;div class=&quot;navbar-header&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-ex1-collapse&quot;&gt;
+                    &lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                    &lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+                &lt;a class=&quot;navbar-brand&quot; href=&quot;/tutorial&quot;&gt;&lt;b&gt;OWASP Node Goat Tutorial:&lt;/b&gt; Fixing OWASP Top 10 &lt;/a&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Collect the nav links, forms, and other content for toggling --&gt;
+            &lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+                &lt;ul class=&quot;nav navbar-nav side-nav&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a1&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A1 Injection&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a2&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A2 Broken Auth&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a3&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A3 XSS&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a4&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A4 Insecure DOR&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a5&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A5 Misconfig&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a6&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A6 Sensitive Data&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a7&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A7 Access Controls&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a8&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A8 CSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a9&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A9 Insecure Components&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/a10&quot;&gt;&lt;i class=&quot;fa fa-wrench&quot;&gt;&lt;/i&gt; A10 Redirects&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/redos&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; ReDoS Attacks&lt;/a&gt;
+                    &lt;/li&gt;
+                    &lt;li&gt;&lt;a href=&quot;/tutorial/ssrf&quot;&gt;&lt;i class=&quot;fa&quot;&gt;&lt;/i&gt; SSRF&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+
+                &lt;ul class=&quot;nav navbar-nav navbar-right navbar-user&quot;&gt;
+                    &lt;li&gt;&lt;a href=&quot;/login&quot;&gt;&lt;i class=&quot;fa fa-power-off&quot;&gt;&lt;/i&gt; Exit&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;!-- /.navbar-collapse --&gt;
+        &lt;/nav&gt;
+
+        &lt;div id=&quot;page-wrapper&quot;&gt;
+
+            &lt;div class=&quot;row&quot;&gt;
+                &lt;div class=&quot;col-lg-12&quot;&gt;
+                    &lt;h1&gt;A4-Insecure Direct Object References
+                        &lt;small&gt;&lt;/small&gt;
+                    &lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;!-- /.row --&gt;
+            
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;bs-example&quot; style=&quot;margin-bottom: 40px;&quot;&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Exploitability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Prevalence: COMMON&lt;/span&gt;
+            &lt;span class=&quot;label label-danger&quot;&gt;Detectability: EASY&lt;/span&gt;
+            &lt;span class=&quot;label label-warning&quot;&gt;Technical Impact: MODERATE&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-lg-12&quot;&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Description&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                A direct object reference occurs when a developer exposes a reference to an internal implementation object, such as a file, directory, or database key. Without an access control check or other protection, attackers can manipulate these references to access unauthorized data.&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Attack Mechanics&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;p&gt;
+                    If an applications uses the actual name or key of an object when generating web pages, and doesn&apos;t verify if the user is authorized for the target object, this can result in an insecure direct object reference flaw. An attacker can exploit such flaws by manipulating parameter values. Unless object references are unpredictable, it is easy for an attacker to access all available data of that type.
+                &lt;/p&gt;
+                &lt;p&gt;
+                    For example, the insure demo application uses userid as part of the url to access the allocations (/allocations/{id}). An attacker can manipulate id value and access other user&apos;s allocation information.
+                    &lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;//www.youtube.com/embed/KFTRMw5F_eg?rel=0&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+                &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;How Do I Prevent It?&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;ol&gt;
+                    &lt;li&gt;
+                        &lt;b&gt;Check access: &lt;/b&gt; Each use of a direct object reference from an untrusted source must include an access control check to ensure the user is authorized for the requested object.
+                    &lt;/li&gt;
+                    &lt;li&gt;
+                        &lt;b&gt;Use per user or session indirect object references:&lt;/b&gt; Instead of exposing actual database keys as part of the access links, use temporary per-user indirect reference. For example, instead of using the resource&#x2019;s database key, a drop down list of six resources authorized for the current user could use the numbers 1 to 6 or unique random numbers to indicate which value the user selected. The application has to map the per-user indirect reference back to the actual database key on the server.
+                    &lt;/li&gt;
+                    &lt;li&gt; &lt;b&gt;Testing and code analysis:&lt;/b&gt; Testers can easily manipulate parameter values to detect such flaws. In addition, code analysis can quickly show whether authorization is properly verified.
+                    &lt;/li&gt;
+                &lt;/ol&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;panel panel-info&quot;&gt;
+            &lt;div class=&quot;panel-heading&quot;&gt;
+                &lt;h3 class=&quot;panel-title&quot;&gt;Source Code Example&lt;/h3&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;panel-body&quot;&gt;
+                &lt;p&gt;
+                    In
+                    &lt;code&gt;routes/allocations.js&lt;/code&gt;, the insecure application takes user id from url to fetch the allocations.
+                    &lt;pre&gt;
+    var userId = req.params.userId;
+    allocationsDAO.getByUserId(userId, function(error, allocations) {
+
+        if (error) return next(error);
+
+        return res.render(&quot;allocations&quot;, allocations);
+    });
+                &lt;/pre&gt;
+                &lt;/p&gt;
+                &lt;p&gt;
+                    A safer alternative is to always retrieve allocations for logged in user (using
+                    &lt;code&gt;req.session.userId&lt;/code&gt;)instead of taking it from url.
+                &lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+&lt;/div&gt;
+
+        &lt;/div&gt;
+        &lt;!-- /#page-wrapper --&gt;
+
+    &lt;/div&gt;
+    &lt;!-- /#wrapper --&gt;
+
+    &lt;script src=&quot;../vendor/jquery.min.js&quot;&gt;&lt;/script&gt;</evidence>
+									<otherinfo>No links have been found while there are scripts, which is an indication that this is a modern web application.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;This is an informational alert and so no changes are required.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.&lt;/p&gt;</otherinfo>
+						<reference></reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10049</pluginid>
+						<alertRef>10049-1</alertRef>
+						<alert>Non-Storable Content</alert>
+						<name>Non-Storable Content</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/</uri>
+									<nodeName>http://host.docker.internal:4000/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>302</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;The content may be marked as storable by ensuring that the following conditions are satisfied:&lt;/p&gt;&lt;p&gt;The request method must be understood by the cache and defined as being cacheable (&quot;GET&quot;, &quot;HEAD&quot;, and &quot;POST&quot; are currently defined as cacheable)&lt;/p&gt;&lt;p&gt;The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)&lt;/p&gt;&lt;p&gt;The &quot;no-store&quot; cache directive must not appear in the request or response header fields&lt;/p&gt;&lt;p&gt;For caching by &quot;shared&quot; caches such as &quot;proxy&quot; caches, the &quot;private&quot; response directive must not appear in the response&lt;/p&gt;&lt;p&gt;For caching by &quot;shared&quot; caches such as &quot;proxy&quot; caches, the &quot;Authorization&quot; header field must not appear in the request, unless the response explicitly allows it (using one of the &quot;must-revalidate&quot;, &quot;public&quot;, or &quot;s-maxage&quot; Cache-Control response directives)&lt;/p&gt;&lt;p&gt;In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:&lt;/p&gt;&lt;p&gt;It must contain an &quot;Expires&quot; header field&lt;/p&gt;&lt;p&gt;It must contain a &quot;max-age&quot; response directive&lt;/p&gt;&lt;p&gt;For &quot;shared&quot; caches such as &quot;proxy&quot; caches, it must contain a &quot;s-maxage&quot; response directive&lt;/p&gt;&lt;p&gt;It must contain a &quot;Cache Control Extension&quot; that allows it to be cached&lt;/p&gt;&lt;p&gt;It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
+						<cweid>524</cweid>
+						<wascid>13</wascid>
+						<sourceid>48</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10112</pluginid>
+						<alertRef>10112</alertRef>
+						<alert>Session Management Response Identified</alert>
+						<name>Session Management Response Identified</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The given response has been identified as containing a session management token. The &apos;Other Info&apos; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/robots.txt</uri>
+									<nodeName>http://host.docker.internal:4000/robots.txt</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/signup</uri>
+									<nodeName>http://host.docker.internal:4000/signup ()(_csrf,email,firstName,lastName,password,userName,verify)</nodeName>
+									<method>POST</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/sitemap.xml</uri>
+									<nodeName>http://host.docker.internal:4000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param>connect.sid</param>
+									<attack></attack>
+									<evidence>connect.sid</evidence>
+									<otherinfo>cookie:connect.sid</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>3</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;This is an informational alert rather than a vulnerability and so there is nothing to fix.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;cookie:connect.sid&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>8</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10049</pluginid>
+						<alertRef>10049-3</alertRef>
+						<alert>Storable and Cacheable Content</alert>
+						<name>Storable and Cacheable Content</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where &quot;shared&quot; caching servers such as &quot;proxy&quot; caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a1</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a2</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a2</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a3</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a3</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/tutorial/a4</uri>
+									<nodeName>http://host.docker.internal:4000/tutorial/a4</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:&lt;/p&gt;&lt;p&gt;Cache-Control: no-cache, no-store, must-revalidate, private&lt;/p&gt;&lt;p&gt;Pragma: no-cache&lt;/p&gt;&lt;p&gt;Expires: 0&lt;/p&gt;&lt;p&gt;This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
+						<cweid>524</cweid>
+						<wascid>13</wascid>
+						<sourceid>16</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10049</pluginid>
+						<alertRef>10049-2</alertRef>
+						<alert>Storable but Non-Cacheable Content</alert>
+						<name>Storable but Non-Cacheable Content</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The response contents are storable by caching components such as proxy servers, but will not be retrieved directly from the cache, without validating the request upstream, in response to similar requests from other users.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</uri>
+									<nodeName>http://host.docker.internal:4000/vendor/bootstrap/bootstrap.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>max-age=0</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution></solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
+						<cweid>524</cweid>
+						<wascid>13</wascid>
+						<sourceid>32</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10031</pluginid>
+						<alertRef>10031</alertRef>
+						<alert>User Controllable HTML Element Attribute (Potential XSS)</alert>
+						<name>User Controllable HTML Element Attribute (Potential XSS)</name>
+						<riskcode>0</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Informational (Low)</riskdesc>
+						<confidencedesc>Low</confidencedesc>
+						<desc>&lt;p&gt;This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login ()(_csrf,password,userName)</nodeName>
+									<method>POST</method>
+									<param>password</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:
+
+http://host.docker.internal:4000/login
+
+appears to include user input in:
+a(n) [input] tag [value] attribute
+
+The user input found was:
+password=ZAP
+
+The user-controlled value was:
+zap</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://host.docker.internal:4000/login</uri>
+									<nodeName>http://host.docker.internal:4000/login ()(_csrf,password,userName)</nodeName>
+									<method>POST</method>
+									<param>userName</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:
+
+http://host.docker.internal:4000/login
+
+appears to include user input in:
+a(n) [input] tag [value] attribute
+
+The user input found was:
+userName=ZAP
+
+The user-controlled value was:
+zap</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Validate all input and sanitize output it before writing to any HTML attributes.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;http://host.docker.internal:4000/login&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;appears to include user input in:&lt;/p&gt;&lt;p&gt;a(n) [input] tag [value] attribute&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;The user input found was:&lt;/p&gt;&lt;p&gt;password=ZAP&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;The user-controlled value was:&lt;/p&gt;&lt;p&gt;zap&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html&lt;/p&gt;</reference>
+						<cweid>20</cweid>
+						<wascid>20</wascid>
+						<sourceid>62</sourceid>
+					</alertitem>
+				
+			</alerts>
+		</site>
+	
+	
+		<insights>
+			
+				<insight>
+					<level>Low</level>
+					<reason>Warning</reason>
+					<site></site>
+					<key>insight.log.warn</key>
+					<description>ZAP warnings logged - see the zap.log file for details</description>
+					<statistic>27</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>67</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.code.3xx</key>
+					<description>Percentage of responses with status code 3xx</description>
+					<statistic>7</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.code.4xx</key>
+					<description>Percentage of responses with status code 4xx</description>
+					<statistic>23</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.code.5xx</key>
+					<description>Percentage of responses with status code 5xx</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.ctype.application/javascript</key>
+					<description>Percentage of endpoints with content type application/javascript</description>
+					<statistic>12</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.ctype.image/png</key>
+					<description>Percentage of endpoints with content type image/png</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>6</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>72</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>90</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>9</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>62</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://host.docker.internal:4000</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>1</statistic>
+				</insight>
+			
+		</insights>
+	
+	
+	
+</OWASPZAPReport>

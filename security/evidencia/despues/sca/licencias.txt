@@ -1,0 +1,9 @@
+Componentes: 124 | unknown/no SPDX: 7 (5%)
+  unknown: bcrypt-nodejs@0.0.3	
+  unknown: node-esapi@0.0.1	
+  unknown: optimist@0.6.1	MIT/X11
+  unknown: owasp-nodejs-goat@1.3.0	Apache 2.0
+  unknown: uid-safe@2.1.5	
+  unknown: wordwrap@0.0.2	MIT | MIT/X11
+  unknown: /package-lock.json@?	
+OK: 0 licencias prohibidas
