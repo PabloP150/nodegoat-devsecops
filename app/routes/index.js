@@ -66,10 +66,15 @@ const index = (app, db) => {
     app.get("/memos", isLoggedIn, memosHandler.displayMemos);
     app.post("/memos", isLoggedIn, memosHandler.addMemos);
 
-    // Handle redirect for learning resources link
+    // Correccion A01:2025 open redirect (CWE-601): el usuario elige una CLAVE y el destino
+    // sale de un mapa fijo de URLs permitidas; cualquier otra cosa vuelve al dashboard.
+    const RECURSOS_PERMITIDOS = {
+        ira: "https://www.khanacademy.org/economics-finance-domain/core-finance/" +
+            "investment-vehicles-tutorial/ira-401ks/v/traditional-iras"
+    };
     app.get("/learn", isLoggedIn, (req, res) => {
-        // Insecure way to handle redirects by taking redirect url from query string
-        return res.redirect(req.query.url);
+        const destino = RECURSOS_PERMITIDOS[req.query.recurso] || "/dashboard";
+        return res.redirect(destino);
     });
 
     // Research Page
