@@ -36,7 +36,7 @@ env:
             password: ${ZAP_AUTH_PASS}
   parameters:
     failOnError: true
-    failOnWarning: false
+    failOnWarning: true
     progressToStdout: true
 
 jobs:
@@ -51,6 +51,23 @@ jobs:
       # EXC-DAST-02 riesgo aceptado: CSP con 'unsafe-inline' (13 scripts inline) | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
       - ruleId: 10055
         newRisk: Low
+      # EXC-DAST-03 riesgo aceptado: Bootstrap 3.4.1 EOL (CVE-2024-6485/CVE-2025-1647 no alcanzables: sin plugin button, popovers con texto fijo) | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+      - ruleId: 10003
+        newRisk: Low
+        url: .*/vendor/bootstrap/bootstrap\.js
+        urlRegex: true
+      # EXC-DAST-05 FP verificado: ";alert(1);" queda como texto codificado en <p>/value= (sin contexto JS; <script>/onerror/javascript: se codifican) | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+      - ruleId: 40012
+        newRisk: False Positive
+        url: .*/(memos|profile).*
+        urlRegex: true
+        attack: ;alert(1);
+      # EXC-DAST-06 FP verificado: mismo payload persistente en /memos (marked + autoescape lo dejan como texto) | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+      - ruleId: 40014
+        newRisk: False Positive
+        url: .*/memos.*
+        urlRegex: true
+        attack: ;alert(1);
   # Fail closed: si ZAP no logra iniciar sesion, /dashboard responde 302 y el plan falla
   - type: requestor
     parameters:

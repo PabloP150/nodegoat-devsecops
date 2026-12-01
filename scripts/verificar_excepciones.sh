@@ -8,7 +8,7 @@
 # (en la tarea, el "|| true" del grep tapaba ese caso). Compatible con bash 3.2 (macOS).
 set -euo pipefail
 
-MAXIMO=12
+MAXIMO=16   # 13 al cierre del proyecto; margen de 3 (cada una con issue, aprobacion y vencimiento)
 HOY=$(date -u +%F)
 fallas=0
 total=0
