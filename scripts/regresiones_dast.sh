@@ -11,7 +11,7 @@ fallas=0; total=0
 # esperar <nombre> <valor_obtenido> <patron_esperado (regex extendida)>
 esperar() {
   total=$((total + 1))
-  if printf '%s' "$2" | grep -qE "$3"; then
+  if grep -qE "$3" <<< "$2"; then
     echo "PASA  $1  ($2)"
   else
     echo "::error::REGRESION $1: obtenido '$2', esperado /$3/"; fallas=1

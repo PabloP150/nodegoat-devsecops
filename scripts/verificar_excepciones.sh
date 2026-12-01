@@ -19,7 +19,7 @@ err() { echo "::error file=$1,line=$2::$3"; fallas=1; }
 revisar() { # $1 archivo  $2 linea  $3 texto  $4 etiqueta
   local archivo=$1 num=$2 texto=$3 etiqueta=$4 vence
   total=$((total + 1))
-  if ! printf '%s' "$texto" | grep -qE 'Aprob(ó|o):'; then
+  if ! grep -qE 'Aprob(ó|o):' <<< "$texto"; then
     err "$archivo" "$num" "$etiqueta sin aprobacion (falta 'Aprobó:')"
   fi
   vence=$(printf '%s' "$texto" | grep -oE 'Vence: ?[0-9]{4}-[0-9]{2}-[0-9]{2}' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1 || true)

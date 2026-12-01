@@ -25,7 +25,9 @@ case "$destino" in
   *) echo "::error::El usuario de prueba no pudo iniciar sesion (esperado 302 -> /dashboard)"; exit 1 ;;
 esac
 
-if ! curl -sS -b "$J/c" "$B/dashboard" | grep -q 'href="/logout"'; then
+# Sin tuberia: con pipefail, "curl | grep -q" falla al azar (grep cierra antes y curl recibe SIGPIPE)
+cuerpo=$(curl -sS -b "$J/c" "$B/dashboard")
+if ! grep -q 'href="/logout"' <<< "$cuerpo"; then
   echo "::error::Sesion invalida: /dashboard no muestra el indicador de sesion (href=\"/logout\")"; exit 1
 fi
 echo "OK: usuario de prueba creado y con sesion valida"
