@@ -1,0 +1,17 @@
+# Reemplaza el .semgrepignore por defecto: se repiten sus entradas y se agregan las del proyecto
+:include .gitignore
+node_modules/
+build/
+dist/
+vendor/
+*.min.js
+test/
+tests/
+.semgrep/
+.semgrep_logs/
+# Proyecto
+app/assets/vendor/
+security/
+docs/
+reportes/
+.zap/

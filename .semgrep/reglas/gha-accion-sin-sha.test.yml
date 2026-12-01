@@ -1,0 +1,11 @@
+jobs:
+  a:
+    steps:
+      # ruleid: gha-accion-sin-sha
+      - uses: actions/checkout@v2
+      # ruleid: gha-accion-sin-sha
+      - uses: actions/setup-node@main
+      # ok: gha-accion-sin-sha
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # ok: gha-accion-sin-sha
+      - uses: ./.github/actions/local

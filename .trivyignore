@@ -1,0 +1,2 @@
+# Excepciones de Trivy (formato: <CVE> exp:AAAA-MM-DD, con comentario "Aprobó: ... | Vence: ..." en la linea anterior).
+# Las revisa scripts/verificar_excepciones.sh. Hoy no hay ninguna: lo no corregible se declara en security/vex/.

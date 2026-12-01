@@ -1,0 +1,29 @@
+rules:
+  - id: ng-eval-entrada-usuario
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Entrada HTTP ($REQ.body/query/params) llega a eval()/Function(): inyeccion de
+      codigo en el servidor (SSJS). Usa parseInt/Number y valida rangos.
+    metadata:
+      cwe: "CWE-95: Eval Injection"
+      owasp: "A05:2025 - Injection"
+      confidence: HIGH
+      amenaza: T-INY-01
+      asvs: "V1.3.2 (verificar ID en CSV oficial ASVS 5.0.0)"
+    pattern-sources:
+      - pattern-either:
+          - pattern: $REQ.body
+          - pattern: $REQ.query
+          - pattern: $REQ.params
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: parseInt(...)
+          - pattern: Number(...)
+          - pattern: parseFloat(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: new Function(...)
+          - pattern: Function(...)

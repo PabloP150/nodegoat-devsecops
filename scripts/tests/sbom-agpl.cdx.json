@@ -1,0 +1,5 @@
+{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
+ "components":[
+  {"type":"library","name":"lib-permisiva","version":"1.0.0","licenses":[{"license":{"id":"MIT"}}]},
+  {"type":"library","name":"lib-agpl-de-prueba","version":"1.0.0","licenses":[{"license":{"id":"AGPL-3.0-only"}}]}
+ ]}

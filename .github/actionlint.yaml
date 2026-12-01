@@ -1,0 +1,4 @@
+# Etiqueta del runner self-hosted de la Mac (solo lo usa el job publicar-plataformas)
+self-hosted-runner:
+  labels:
+    - devsecops-local

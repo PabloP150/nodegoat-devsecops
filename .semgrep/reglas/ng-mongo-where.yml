@@ -1,0 +1,22 @@
+rules:
+  - id: ng-mongo-where
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Consulta MongoDB con $where construido con datos dinamicos: inyeccion NoSQL
+      (JS en el servidor de BD) y DoS. Reemplaza por operadores ($gt, $eq) con
+      valores numericos validados.
+    metadata:
+      cwe: "CWE-943: Improper Neutralization of Special Elements in Data Query Logic"
+      owasp: "A05:2025 - Injection"
+      confidence: HIGH
+      amenaza: T-INY-02
+    patterns:
+      - pattern-either:
+          - pattern: |
+              {..., $where: $X, ...}
+          - pattern: |
+              {..., "$where": $X, ...}
+      - pattern-not: |
+          {..., $where: "...", ...}
+      - focus-metavariable: $X

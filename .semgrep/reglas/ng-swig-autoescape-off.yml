@@ -1,0 +1,18 @@
+rules:
+  - id: ng-swig-autoescape-off
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Swig configurado con autoescape:false: toda variable se imprime sin codificar
+      (XSS almacenado/reflejado en todas las vistas). Deja autoescape en true y usa
+      |safe solo con HTML ya saneado.
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+      owasp: "A05:2025 - Injection"
+      confidence: HIGH
+      amenaza: T-XSS-01
+    pattern-either:
+      - pattern: |
+          $SWIG.setDefaults({..., autoescape: false, ...})
+      - pattern: |
+          new $SWIG.Swig({..., autoescape: false, ...})

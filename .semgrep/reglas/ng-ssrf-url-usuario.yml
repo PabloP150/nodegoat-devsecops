@@ -1,0 +1,34 @@
+rules:
+  - id: ng-ssrf-url-usuario
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      La URL de una peticion saliente (needle/http/https/axios/fetch) se arma con
+      datos del usuario: SSRF. Usa una URL base fija de configuracion y valida el
+      parametro con lista blanca.
+    metadata:
+      cwe: "CWE-918: Server-Side Request Forgery (SSRF)"
+      owasp: "A01:2025 - Broken Access Control (SSRF se fusiono en A01 en 2025; verificar)"
+      confidence: HIGH
+      amenaza: T-SSRF-01
+    pattern-sources:
+      - pattern-either:
+          - pattern: $REQ.query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: needle.get($URL, ...)
+              - pattern: needle.post($URL, ...)
+              - pattern: needle.request($M, $URL, ...)
+              - pattern: needle($M, $URL, ...)
+              - pattern: http.get($URL, ...)
+              - pattern: https.get($URL, ...)
+              - pattern: http.request($URL, ...)
+              - pattern: https.request($URL, ...)
+              - pattern: axios.get($URL, ...)
+              - pattern: axios($URL, ...)
+              - pattern: fetch($URL, ...)
+          - focus-metavariable: $URL

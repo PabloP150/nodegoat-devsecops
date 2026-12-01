@@ -1,0 +1,458 @@
+# Pipeline DevSecOps de NodeGoat (proyecto final). Etapas en orden:
+# 1 secretos + SAST | 2 SCA | 3 build | 4 IaC + contenedor | 5 DAST | 6 publicacion
+# Reglas: acciones por SHA, imagenes por digest, permisos minimos por job,
+# reporte -> subida (if: always()) -> gate; cero "|| true" y cero continue-on-error.
+name: devsecops
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * *"        # 01:00 hora de Guatemala: escaneo completo nocturno
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # PR: un grupo por rama (se cancela la corrida vieja del mismo PR).
+  # push/schedule/dispatch: grupo unico por corrida (nunca se cancelan entre si).
+  # cancel-in-progress es literal: con una expresion ${{ }} Checkov 3.4.12 descarta
+  # el workflow en silencio (0 recursos evaluados, exit 0) -> gate falso verde.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash                # bash --noprofile --norc -eo pipefail
+
+env:
+  # Herramientas fijadas por version + digest (las mismas del Makefile local)
+  IMG_GITLEAKS: zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+  IMG_SEMGREP: semgrep/semgrep:1.187.0@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+  IMG_NODE: node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+  IMG_SYFT: anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+  IMG_GRYPE: anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
+  IMG_TRIVY: aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+  IMG_CHECKOV: bridgecrew/checkov:3.4.12@sha256:a1953c4c33200d97bc71f740048cae5a5afa8a38fdd8f8fb82842e1e3071e3fb
+  IMG_KICS: checkmarx/kics:v2.2.1@sha256:49ccc54b6ae7f5d5fc95e96f8f95c18c57f3bba047ab611a03d80792bdff6757
+  IMG_HADOLINT: hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e
+  IMG_ZAP: ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+  SEMGREP_CONFIGS: >-
+    --config .semgrep/reglas --config p/javascript --config p/nodejs
+    --config p/expressjs --config p/secrets
+  VEX: security/vex/nodegoat-2026-001.openvex.json
+
+jobs:
+  # ---------------- Etapa 1a: secretos ----------------
+  secretos:
+    name: secretos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Rango a escanear (PR = solo sus commits; resto = alcanzable desde HEAD)
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p reportes
+          if [ "$EVENTO" = "pull_request" ]; then
+            echo "LOG_OPTS=${BASE_SHA}..${HEAD_SHA}" >> "$GITHUB_ENV"
+          else
+            echo "LOG_OPTS=--full-history HEAD" >> "$GITHUB_ENV"
+          fi
+      - name: Gitleaks (reporte SARIF)
+        run: >
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" "$IMG_GITLEAKS"
+          git --log-opts="$LOG_OPTS" --redact --no-banner --exit-code 0
+          --report-format sarif --report-path /repo/reportes/gitleaks.sarif /repo
+      - name: Subir SARIF de secretos
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/gitleaks.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: reportes/gitleaks.sarif
+          category: secretos-gitleaks
+      - name: GATE gitleaks (cualquier secreto bloquea; JSON para DefectDojo)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" "$IMG_GITLEAKS"
+          git --log-opts="$LOG_OPTS" --redact --no-banner --exit-code 1
+          --report-format json --report-path /repo/reportes/gitleaks.json /repo
+      - name: Guardar reportes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rep-secretos
+          path: reportes/
+          retention-days: 7
+
+  # ---------------- Etapa 1b: SAST ----------------
+  sast:
+    name: sast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pruebas de las reglas propias (ruleid/ok)
+        run: docker run --rm -v "$PWD:/src" -w /src "$IMG_SEMGREP" semgrep --test .semgrep/reglas
+      - name: Semgrep reporte completo (ERROR+WARNING+INFO, SARIF y JSON)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reportes
+          docker run --rm -v "$PWD:/src" -w /src "$IMG_SEMGREP" semgrep scan $SEMGREP_CONFIGS \
+            --metrics=off --sarif-output=reportes/semgrep.sarif --json-output=reportes/semgrep.json
+      - name: Subir SARIF de SAST
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/semgrep.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: reportes/semgrep.sarif
+          category: sast-semgrep
+      - name: GATE Semgrep (severidad ERROR bloquea)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src" -w /src "$IMG_SEMGREP" semgrep scan $SEMGREP_CONFIGS
+          --metrics=off --severity ERROR --error
+      - name: Guardar reportes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rep-sast
+          path: reportes/
+          retention-days: 7
+
+  # ---------------- Etapa 2: SCA (SBOM + vulnerabilidades + licencias) ----------------
+  sca:
+    name: sca
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Dependencias de produccion (lockfile, sin scripts)
+        run: docker run --rm -v "$PWD:/app" -w /app "$IMG_NODE" npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      # @1.6: Syft 1.57 emite CycloneDX 1.7 por defecto y Trivy 0.69 no lo decodifica (verificado); DT 4.14 (verificar 1.7)
+      - name: SBOM CycloneDX 1.6 de la app (Syft)
+        run: |
+          mkdir -p reportes
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/reportes:/out" "$IMG_SYFT" scan dir:/src \
+            --select-catalogers javascript --source-name nodegoat --source-version "$GITHUB_SHA" \
+            -o cyclonedx-json@1.6=/out/sbom-app.cdx.json
+      - name: Grype reporte (JSON + SARIF, con VEX)
+        run: >
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/reportes:/out" "$IMG_GRYPE"
+          sbom:/out/sbom-app.cdx.json --vex "/src/$VEX"
+          -o json=/out/grype.json -o sarif=/out/grype.sarif
+      - name: Subir SARIF de SCA
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/grype.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: reportes/grype.sarif
+          category: sca-grype
+      - name: GATE KEV (CISA KEV con fix bloquea, aunque no sea High)
+        if: ${{ !cancelled() }}
+        run: bash scripts/kev_gate.sh reportes/grype.json
+      - name: GATE Grype (High/Critical con fix bloquea)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src:ro" "$IMG_GRYPE"
+          sbom:/src/reportes/sbom-app.cdx.json --vex "/src/$VEX" --fail-on high --only-fixed
+      - name: GATE licencias (autoprueba AGPL + forbidden bloquea; unknown se mide)
+        if: ${{ !cancelled() }}
+        run: |
+          if bash scripts/licencias.sh scripts/tests/sbom-agpl.cdx.json; then
+            echo "::error::La autoprueba debia fallar con el SBOM AGPL"; exit 1
+          fi
+          bash scripts/licencias.sh reportes/sbom-app.cdx.json | tee reportes/licencias.txt
+      - name: Guardar reportes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rep-sca
+          path: reportes/
+          retention-days: 7
+
+  # ---------------- Pruebas (reemplaza lint.yml / e2e-test.yml de upstream) ----------------
+  pruebas:
+    name: pruebas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: jshint (mismo lint que upstream, version del lockfile)
+        run: docker run --rm -v "$PWD:/app" -w /app "$IMG_NODE" sh -c 'npm ci --ignore-scripts --no-audit --no-fund && npx --no-install jshint .'
+
+  # ---------------- Etapa 3: build ----------------
+  build:
+    name: build
+    needs: [secretos, sast, sca]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir imagen endurecida
+        run: |
+          docker build --pull -f infra/Dockerfile \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "nodegoat:$GITHUB_SHA" .
+          mkdir -p imagen reportes
+          docker save "nodegoat:$GITHUB_SHA" -o imagen/nodegoat.tar
+      - name: SBOM de la imagen (Syft, tipo Analizado)
+        run: >
+          docker run --rm -v "$PWD:/w" "$IMG_SYFT" scan docker-archive:/w/imagen/nodegoat.tar
+          -o cyclonedx-json@1.6=/w/reportes/sbom-imagen.cdx.json
+      - name: Pasar imagen a iac y dast
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imagen
+          path: imagen/nodegoat.tar
+          retention-days: 1
+      - name: Guardar SBOM de imagen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rep-build
+          path: reportes/
+          retention-days: 7
+
+  # ---------------- Etapa 4: IaC + contenedor ----------------
+  iac:
+    name: iac
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imagen
+          path: imagen
+      - name: GATE hadolint (warning o mas bloquea)
+        run: |
+          mkdir -p reportes
+          docker run --rm -i "$IMG_HADOLINT" hadolint --failure-threshold warning -f json - \
+            < infra/Dockerfile > reportes/hadolint.json
+      - name: GATE Checkov IaC (Dockerfiles + Ansible de todo el repo; cualquier check sin skip documentado)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src" -w /src "$IMG_CHECKOV" -d . --framework dockerfile ansible
+          --skip-path node_modules --compact --quiet
+          -o cli -o sarif -o json --output-file-path console,reportes/checkov-iac.sarif,reportes/checkov-iac.json
+      - name: GATE Checkov workflows (framework github_actions)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src" -w /src "$IMG_CHECKOV" -d .github/workflows
+          --framework github_actions --compact --quiet
+          -o cli -o sarif -o json --output-file-path console,reportes/checkov-gha.sarif,reportes/checkov-gha.json
+      - name: GATE Checkov evaluo algo (no fallar abierto si un YAML no valida contra su esquema)
+        if: ${{ !cancelled() }}
+        run: |
+          for f in reportes/checkov-iac.json reportes/checkov-gha.json; do
+            jq -e '(if type=="array" then . else [.] end) | map(.summary // .) | map(.passed + .failed) | add > 0' "$f" \
+              || { echo "::error::Checkov no evaluo ningun recurso en $f"; exit 1; }
+          done
+      - name: GATE KICS compose/Dockerfile/Ansible de todo el repo (Medium o mas bloquea)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src" "$IMG_KICS" scan -p /src --type Dockerfile,DockerCompose,Ansible
+          -o /src/reportes/kics --report-formats json,sarif --fail-on critical,high,medium
+          --disable-secrets --no-progress
+      - name: GATE Trivy config (HIGH/CRITICAL)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src" "$IMG_TRIVY" config --severity HIGH,CRITICAL --exit-code 1
+          --format sarif -o /src/reportes/trivy-config.sarif /src
+      - name: GATE Trivy imagen (HIGH/CRITICAL con fix; VEX + .trivyignore con exp:)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/src" -w /src "$IMG_TRIVY" image --input /src/imagen/nodegoat.tar
+          --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+          --vex "/src/$VEX" --ignorefile /src/.trivyignore
+          --format json -o /src/reportes/trivy-imagen.json
+      - name: Trivy imagen a SARIF
+        if: ${{ always() && hashFiles('reportes/trivy-imagen.json') != '' }}
+        run: >
+          docker run --rm -v "$PWD:/src" "$IMG_TRIVY" convert --format sarif
+          -o /src/reportes/trivy-imagen.sarif /src/reportes/trivy-imagen.json
+      - name: GATE excepciones (aprobacion + vencimiento + tope)
+        if: ${{ !cancelled() }}
+        run: bash scripts/verificar_excepciones.sh
+      - name: SARIF Checkov infra
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/checkov-iac.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with: { sarif_file: reportes/checkov-iac.sarif, category: iac-checkov }
+      - name: SARIF Checkov GHA
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/checkov-gha.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with: { sarif_file: reportes/checkov-gha.sarif, category: iac-checkov-gha }
+      - name: SARIF KICS
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/kics/results.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with: { sarif_file: reportes/kics/results.sarif, category: iac-kics }
+      - name: SARIF Trivy config
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/trivy-config.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with: { sarif_file: reportes/trivy-config.sarif, category: iac-trivy-config }
+      - name: SARIF Trivy imagen
+        if: ${{ always() && github.actor != 'dependabot[bot]' && hashFiles('reportes/trivy-imagen.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with: { sarif_file: reportes/trivy-imagen.sarif, category: imagen-trivy }
+      - name: Guardar reportes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rep-iac
+          path: reportes/
+          retention-days: 7
+
+  # ---------------- Etapa 5: DAST (app + mongo efimeros) ----------------
+  dast:
+    name: dast
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODEGOAT_IMAGE: nodegoat:${{ github.sha }}
+      NG_PORT: "4000"                    # compose publica 127.0.0.1:4000 (baseline y curl desde el host)
+      ZAP_TARGET: http://localhost:4000  # el AF corre en la red de compose y usa http://web:4000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imagen
+          path: imagen
+      - name: Credenciales efimeras de la corrida (nada fijo en el repo)
+        run: |
+          docker load -i imagen/nodegoat.tar
+          S="$(openssl rand -hex 32)"; echo "::add-mask::$S"; echo "SESSION_SECRET=$S" >> "$GITHUB_ENV"
+          P="Zz9$(openssl rand -hex 7)"; echo "::add-mask::$P"
+          { echo "ZAP_AUTH_USER=zap$(openssl rand -hex 4)"; echo "ZAP_AUTH_PASS=$P"; } >> "$GITHUB_ENV"
+      - name: Levantar app + mongo con el compose endurecido de infra/
+        run: docker compose -f infra/docker-compose.yml up -d --wait --wait-timeout 180
+      - name: Usuario de prueba de la corrida (signup + verificacion de login)
+        run: bash scripts/crear_usuario_zap.sh "$ZAP_TARGET"
+      - name: GATE regresiones DAST (curl)
+        run: bash scripts/regresiones_dast.sh "$ZAP_TARGET"
+      - name: GATE ZAP baseline (pasivas en FAIL; WARN solo avisa por -I)
+        if: ${{ !cancelled() }}
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: ${{ env.ZAP_TARGET }}
+          rules_file_name: .zap/rules.tsv
+          cmd_options: -I -x report_xml.xml
+          docker_name: ${{ env.IMG_ZAP }}
+          fail_action: true
+          allow_issue_writing: false
+          artifact_name: zap-baseline
+      # El escaneo ZAP AF autenticado (.zap/plan.yaml) se agrega aqui en el PR feat/dast-autenticado.
+      - name: Redactar cookies y credenciales de los reportes
+        if: ${{ always() }}
+        run: bash scripts/redactar_zap.sh .
+      - name: Guardar reportes DAST
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rep-dast
+          path: |
+            report_*.*
+            reportes/zap-af-*
+          retention-days: 7
+      - name: Destruir ambiente
+        if: ${{ always() }}
+        run: docker compose -f infra/docker-compose.yml down -v --remove-orphans
+
+  # ---------------- Etapa 6a: publicacion (artefactos) ----------------
+  publicacion:
+    name: publicacion
+    needs: [secretos, sast, sca, pruebas, build, iac, dast]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: rep-*
+          path: devsecops-reportes
+      - name: Resumen de la corrida
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          {
+            echo "## DevSecOps NodeGoat - $GITHUB_SHA"
+            echo "| Etapa | Resultado |"; echo "|---|---|"
+            echo "$NEEDS" | jq -r 'to_entries[] | "| \(.key) | \(.value.result) |"'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: devsecops-reportes-${{ github.sha }}
+          path: devsecops-reportes/
+          retention-days: 30
+
+  # ---------------- Etapa 6b: Dependency-Track + DefectDojo (runner local, no es gate) ----------------
+  publicar-plataformas:
+    name: publicar-plataformas
+    needs: publicacion
+    if: >-
+      ${{ !cancelled() && needs.publicacion.result == 'success'
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      && github.actor != 'dependabot[bot]' }}
+    runs-on: devsecops-local     # runner de la Mac (solo esta etiqueta; ver .github/actionlint.yaml)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main                # scripts SIEMPRE de main, nunca del head del PR
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: devsecops-reportes-${{ github.sha }}
+          path: ${{ runner.temp }}/reportes
+      - name: Publicar SBOM en DT y hallazgos en DefectDojo
+        env:
+          DT_URL: ${{ secrets.DT_URL }}
+          DT_API_KEY: ${{ secrets.DT_API_KEY }}
+          DD_URL: ${{ secrets.DD_URL }}
+          DD_API_KEY: ${{ secrets.DD_API_KEY }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash scripts/publicar.sh --dir "$RUNNER_TEMP/reportes"
+
+  # ---------------- Check agregador (un skipped NO cuenta como verde) ----------------
+  gate-final:
+    name: gate-final
+    needs: [secretos, sast, sca, pruebas, build, iac, dast]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Todas las etapas en success
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: echo "$NEEDS" | jq -e 'to_entries | all(.value.result == "success")'
