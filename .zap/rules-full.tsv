@@ -1,0 +1,4 @@
+40012	FAIL	(XSS Reflejado) activa: solo full scan local y AF; no aplica al baseline
+40014	FAIL	(XSS Persistente /memos) activa: solo full scan local y AF
+20019	FAIL	(External Redirect) activa: solo full scan local y AF
+90019	FAIL	(Server Side Code Injection eval /contributions) activa: solo full scan local y AF

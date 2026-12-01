@@ -17,7 +17,3 @@
 10099	IGNORE	(Source Code Disclosure SQL) FP: /tutorial muestra SQL de ejemplo Aprobó: Sirk02, issue #1 Vence: 2027-03-31
 10110	IGNORE	(Dangerous JS Functions) FP: texto eval( en /tutorial y libs vendorizadas Aprobó: Sirk02, issue #1 Vence: 2027-03-31
 10109	IGNORE	(Modern Web Application) informativa, no es vulnerabilidad Aprobó: Sirk02, issue #1 Vence: 2027-03-31
-40012	FAIL	(XSS Reflejado) activa: solo full scan local y AF; no aplica al baseline
-40014	FAIL	(XSS Persistente /memos) activa: solo full scan local y AF
-20019	FAIL	(External Redirect) activa: solo full scan local y AF
-90019	FAIL	(Server Side Code Injection eval /contributions) activa: solo full scan local y AF

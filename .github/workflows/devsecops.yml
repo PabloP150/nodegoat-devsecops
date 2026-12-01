@@ -295,6 +295,15 @@ jobs:
           --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
           --vex "/src/$VEX" --ignorefile /src/.trivyignore
           --format json -o /src/reportes/trivy-imagen.json
+      - name: GATE KEV imagenes (app y mongo del compose; KEV con fix bloquea)
+        if: ${{ !cancelled() }}
+        run: |
+          MONGO_IMG=$(awk '/^  mongo:/{f=1} f&&/image:/{print $2; exit}' infra/docker-compose.yml)
+          echo "Imagen de mongo: $MONGO_IMG"
+          docker run --rm -v "$PWD:/w" "$IMG_GRYPE" docker-archive:/w/imagen/nodegoat.tar -o json=/w/reportes/grype-imagen.json
+          docker run --rm -v "$PWD:/w" "$IMG_GRYPE" "registry:$MONGO_IMG" -o json=/w/reportes/grype-mongo.json
+          bash scripts/kev_gate.sh reportes/grype-imagen.json
+          bash scripts/kev_gate.sh reportes/grype-mongo.json
       - name: Trivy imagen a SARIF
         if: ${{ always() && hashFiles('reportes/trivy-imagen.json') != '' }}
         run: >
@@ -373,11 +382,20 @@ jobs:
           allow_issue_writing: false
           artifact_name: zap-baseline
       # El escaneo ZAP AF autenticado (.zap/plan.yaml) se agrega aqui en el PR feat/dast-autenticado.
+      - name: GATE secretos fuera de los logs de la app (CWE-532)
+        if: ${{ !cancelled() }}
+        run: |
+          docker compose -f infra/docker-compose.yml logs --no-color web seed > "$RUNNER_TEMP/app.log"
+          if grep -qF "$SESSION_SECRET" "$RUNNER_TEMP/app.log" || grep -qE "cookieSecret: '[^[]" "$RUNNER_TEMP/app.log"; then
+            echo "::error::La app escribe secretos en sus logs"; rm -f "$RUNNER_TEMP/app.log"; exit 1
+          fi
+          rm -f "$RUNNER_TEMP/app.log"; echo "OK: sin secretos en los logs"
       - name: Redactar cookies y credenciales de los reportes
+        id: redactar
         if: ${{ always() }}
         run: bash scripts/redactar_zap.sh .
-      - name: Guardar reportes DAST
-        if: ${{ always() }}
+      - name: Guardar reportes DAST (solo si la redaccion termino bien)
+        if: ${{ always() && steps.redactar.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rep-dast
