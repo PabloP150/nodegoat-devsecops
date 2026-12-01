@@ -17,6 +17,9 @@ rules:
           - pattern: $REQ.query
           - pattern: $REQ.body
           - pattern: $REQ.params
+    pattern-sanitizers:
+      # Un valor codificado no puede introducir esquema, host ni ruta: solo es un segmento de la URL base fija
+      - pattern: encodeURIComponent(...)
     pattern-sinks:
       - patterns:
           - pattern-either:
