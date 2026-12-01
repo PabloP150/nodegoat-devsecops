@@ -1,0 +1,27 @@
+# Dependabot (clase 4): actualizaciones de seguridad y versiones.
+# Las imágenes fijadas por digest en el env: de devsecops.yml no las actualiza Dependabot: se revisan a mano.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    groups:
+      seguridad-npm:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]   # los major se hacen a mano (p.ej. express 5)
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      acciones:
+        patterns: ["*"]                                  # mantiene los SHA fijados al día
+  - package-ecosystem: docker
+    directory: "/infra"
+    schedule:
+      interval: weekly                                   # FROM node:...@sha256 del Dockerfile
