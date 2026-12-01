@@ -1,0 +1,22 @@
+flowchart LR
+  USR["Navegador / ZAP / curl<br/>en el mismo host"]
+  subgraph HOST["Host Docker: Mac del equipo o runner ubuntu-24.04"]
+    LO["127.0.0.1:NG_PORT (4000)<br/>no escucha en otras interfaces"]
+    subgraph NWEB["red web (bridge, con salida a Internet)"]
+      WEB["web: NODEGOAT_IMAGE<br/>NODE_ENV=production, SESSION_SECRET obligatorio<br/>read_only, tmpfs /tmp, cap_drop ALL, no-new-privileges<br/>256m, 0.5 CPU, 100 pids, healthcheck GET /login<br/>conectado también a la red datos"]
+    end
+    subgraph NDATOS["red datos (internal: true, sin salida a Internet)"]
+      MONGO["mongo: 8.0.38 por digest, user 999:999<br/>read_only, tmpfs /tmp, cap_drop ALL, no-new-privileges<br/>512m, 1 CPU, 200 pids, healthcheck mongosh ping"]
+      SEED["seed: NODEGOAT_IMAGE<br/>node artifacts/db-reset.js, restart no<br/>sin healthcheck (EXC-IAC-01) y sin límites"]
+      VOL[("volumen mongo-data")]
+    end
+  end
+  YH["finance.yahoo.com"]
+  USR -- "HTTP" --> LO
+  LO --> WEB
+  WEB -- "27017" --> MONGO
+  SEED -- "27017" --> MONGO
+  MONGO --- VOL
+  WEB -- "HTTPS saliente /research" --> YH
+  MONGO -. "1. service_healthy" .-> SEED
+  SEED -. "2. service_completed_successfully" .-> WEB

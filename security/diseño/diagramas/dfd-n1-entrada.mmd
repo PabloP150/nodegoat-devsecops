@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph TB1["TB1 Internet / navegador - no confiable"]
+    VIS["VIS Visitante anónimo"]
+    EMP["EMP Usuario empleado"]
+    ADM["ADM Administrador"]
+    ATK["ATK Atacante"]
+  end
+  subgraph TB2["TB2 Contenedor web - Node, 127.0.0.1:4000"]
+    subgraph HND["HND Handlers P1 a P4.2"]
+      P1(("P1 Login,<br/>registro y sesión"))
+      P2_1(("P2.1 Perfil"))
+      P2_2(("P2.2 Contribuciones"))
+      P3_1(("P3.1 Asignaciones"))
+      P3_2(("P3.2 Beneficios"))
+      P3_3(("P3.3 Memos"))
+      P4_1(("P4.1 Research"))
+      P4_2(("P4.2 Learn"))
+    end
+  end
+  subgraph TB4["TB4 Servicios de terceros - Internet"]
+    KHN["KHN khanacademy.org"]
+  end
+  VIS -- "F01 usuario, contraseña - HTTP" --> P1
+  EMP <-- "F02 cookie sessionId - HTTP" --> P1
+  ATK -- "F23 fuerza bruta, payloads, IDs ajenos - HTTP" --> HND
+  ATK -. "F24 phishing, formulario CSRF o iframe" .-> EMP
+  EMP <-- "F03a SSN, DOB, cuenta - HTTP" --> P2_1
+  EMP <-- "F03b porcentajes - HTTP" --> P2_2
+  EMP <-- "F04a threshold; userId de la URL ignorado - HTTP" --> P3_1
+  EMP <-- "F04b memo Markdown - HTTP" --> P3_3
+  ADM <-- "F05a userId, benefitStartDate - HTTP" --> P3_2
+  EMP -- "F05b /benefits sin rol admin: 403 - HTTP" --> P3_2
+  EMP <-- "F06a symbol; cotización como text/plain - HTTP" --> P4_1
+  EMP <-- "F06b recurso, 302 - HTTP" --> P4_2
+  EMP -. "F22 sigue la redirección - HTTPS" .-> KHN
+  style TB1 fill:#fff5f5,stroke:#d00,stroke-dasharray: 6 4
+  style TB2 fill:#f5f8ff,stroke:#d00,stroke-dasharray: 6 4
+  style TB4 fill:#fffbea,stroke:#d00,stroke-dasharray: 6 4
+  style HND fill:#eef1f6,stroke:#999

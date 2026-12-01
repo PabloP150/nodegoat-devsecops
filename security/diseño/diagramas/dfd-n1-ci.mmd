@@ -1,0 +1,45 @@
+flowchart LR
+  DEV["DEV Desarrollador - PabloP150"]
+  REV["REV Revisor - Sirk02<br/>invitación pendiente al 1-dic-2026"]
+  subgraph TB7["TB7 Registros externos - cadena de suministro"]
+    REG["REG Docker Hub, GHCR,<br/>registry.npmjs.org, acciones"]
+  end
+  subgraph TB5["TB5 GitHub - repositorio y runners hospedados"]
+    P9(("P9 GitHub<br/>servidor git y PR"))
+    DS8[("DS8 Repositorio Git<br/>fork público")]
+    P5_1(("P5.1 Análisis<br/>secretos, sast, sca, pruebas"))
+    P5_2(("P5.2 Build<br/>imagen + SBOM"))
+    P5_3(("P5.3 IaC e imágenes<br/>Trivy, Grype, KEV"))
+    P5_4(("P5.4 DAST<br/>app efímera, baseline y AF"))
+    P5_5(("P5.5 Publicación<br/>y gate-final"))
+    DS6[("DS6 Artefactos del run<br/>y Code scanning")]
+    DS7[("DS7 GitHub Secrets<br/>vacío al 1-dic-2026")]
+  end
+  subgraph TB6["TB6 Mac del equipo - runner self-hosted"]
+    P7(("P7 publicar-plataformas"))
+    DS5[("DS5 Dependency-Track<br/>y DefectDojo, pendientes")]
+  end
+  DEV -- "F17 push y PR - HTTPS" --> P9
+  REV -- "F17b revisión y aprobación - HTTPS" --> P9
+  P9 -- "F17c commits, refs y estado del PR" --> DS8
+  DS8 -- "F18 checkout sin credenciales persistidas" --> P5_1
+  REG -- "F19 imágenes por digest, npm ci, acciones por SHA - HTTPS" --> P5_1
+  REG -- "F19b imagen base por digest - HTTPS" --> P5_2
+  REG -- "F19c escáneres y mongo por digest - HTTPS" --> P5_3
+  REG -- "F19d ZAP y mongo por digest, action-baseline por SHA - HTTPS" --> P5_4
+  P5_1 -- "F25 SARIF y reportes" --> DS6
+  P5_2 -- "F26 imagen.tar, SBOM de imagen" --> DS6
+  DS6 -- "F26b imagen.tar" --> P5_3
+  DS6 -- "F26c imagen.tar" --> P5_4
+  P5_3 -- "F25b SARIF y reportes" --> DS6
+  P5_4 -- "F27 reportes ZAP redactados" --> DS6
+  DS6 -- "F25c reportes rep-*" --> P5_5
+  P5_5 -- "F25d devsecops-reportes-SHA, estado de checks" --> DS6
+  P5_5 -. "F32 checks requeridos y resumen" .-> REV
+  DS6 -- "F28 descarga de reportes - HTTPS" --> P7
+  DS8 -- "F29 checkout de main - HTTPS" --> P7
+  DS7 -- "F30 DT_URL, DT_API_KEY, DD_URL, DD_API_KEY" --> P7
+  P7 -- "F31 SBOM y hallazgos - HTTP local + API key" --> DS5
+  style TB5 fill:#f7f7f7,stroke:#d00,stroke-dasharray: 6 4
+  style TB6 fill:#f5fff5,stroke:#d00,stroke-dasharray: 6 4
+  style TB7 fill:#fff0f8,stroke:#d00,stroke-dasharray: 6 4

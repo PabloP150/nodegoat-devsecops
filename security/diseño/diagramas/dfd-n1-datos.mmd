@@ -1,0 +1,56 @@
+flowchart LR
+  subgraph TB2["TB2 Contenedor web - Node"]
+    subgraph HND["HND Handlers P1 a P4.2"]
+      P1(("P1 Login,<br/>registro y sesión"))
+      P2_1(("P2.1 Perfil"))
+      P2_2(("P2.2 Contribuciones"))
+      P3_1(("P3.1 Asignaciones"))
+      P3_2(("P3.2 Beneficios"))
+      P3_3(("P3.3 Memos"))
+      P4_1(("P4.1 Research"))
+      P4_2(("P4.2 Learn"))
+    end
+    DS2[("DS2 Sesiones<br/>MemoryStore")]
+    DS3[("DS3 Logs stdout<br/>web y seed")]
+    DS4[("DS4 Configuración<br/>y secretos de runtime")]
+  end
+  subgraph TB3["TB3 Red interna datos - internal"]
+    DS1_1[("DS1.1 users")]
+    DS1_2[("DS1.2 allocations")]
+    DS1_3[("DS1.3 contributions")]
+    DS1_4[("DS1.4 memos")]
+    DS1_5[("DS1.5 counters")]
+    P6(("P6 Siembra<br/>db-reset.js"))
+  end
+  subgraph TB4["TB4 Servicios de terceros - Internet"]
+    YHO["YHO finance.yahoo.com"]
+  end
+  subgraph TB6["TB6 Host del equipo"]
+    OPS["OPS Operador"]
+    P8(("P8 Docker Engine<br/>y compose"))
+  end
+  P4_1 <-- "F07 GET quote, timeouts de 5 s - HTTPS" --> YHO
+  P1 <-- "F08 userId - memoria" --> DS2
+  P1 <-- "F09 usuario, contraseña en claro, isAdmin - Mongo 27017" --> DS1_1
+  P1 -- "F09b alta: siguiente userId" --> DS1_5
+  P1 -- "F09c alta: asignación inicial" --> DS1_2
+  P2_1 <-- "F10a PII - Mongo" --> DS1_1
+  P2_2 <-- "F10b contribuciones - Mongo" --> DS1_3
+  P3_1 <-- "F11a find userId de la sesión y stocks gt - Mongo" --> DS1_2
+  P3_2 <-- "F11b rol del usuario y usuarios no admin - Mongo" --> DS1_1
+  P3_3 <-- "F11c memos - Mongo" --> DS1_4
+  DS4 -- "F12 SESSION_SECRET, MONGODB_URI" --> HND
+  HND -- "F13 eventos y errores - console" --> DS3
+  HND -- "F14 error.js: mensaje y stack" --> DS3
+  OPS -- "F15a docker compose up" --> P6
+  P6 -- "F15 usuarios semilla en claro" --> DS1_1
+  P6 -- "F15c usuarios con contraseña al log - cruza TB3 a TB2" --> DS3
+  DS3 -- "F16 stdout de web y seed" --> P8
+  P8 -- "F16b docker logs" --> OPS
+  OPS -- "F20 SESSION_SECRET por entorno" --> P8
+  P8 -- "F20b entorno del contenedor web" --> DS4
+  style TB2 fill:#f5f8ff,stroke:#d00,stroke-dasharray: 6 4
+  style TB3 fill:#f5fff5,stroke:#d00,stroke-dasharray: 6 4
+  style TB4 fill:#fffbea,stroke:#d00,stroke-dasharray: 6 4
+  style TB6 fill:#f7f7f7,stroke:#d00,stroke-dasharray: 6 4
+  style HND fill:#eef1f6,stroke:#999
