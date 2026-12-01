@@ -7,7 +7,7 @@ const session = require("express-session");
 // const csrf = require('csurf');
 const consolidate = require("consolidate"); // Templating library adapter for Express
 const swig = require("swig");
-// const helmet = require("helmet");
+const helmet = require("helmet");
 const MongoClient = require("mongodb").MongoClient; // Driver for connecting to MongoDB
 const http = require("http");
 const marked = require("marked");
@@ -64,7 +64,37 @@ MongoClient.connect(db, (err, db) => {
     app.use(nosniff());
     */
 
-    // Adding/ remove HTTP Headers for security
+    // Correccion A02:2025 Security Misconfiguration: cabeceras de seguridad con helmet 8
+    app.disable("x-powered-by"); // no revelar Express (ZAP 10037)
+    app.use(helmet({
+        contentSecurityPolicy: {
+            useDefaults: true,
+            directives: {
+                "default-src": ["'self'"],
+                "script-src": ["'self'"], // las vistas no tienen scripts inline
+                // atributos style= en las paginas del tutorial: riesgo aceptado EXC-DAST-02 (issue #1)
+                "style-src": ["'self'", "'unsafe-inline'"],
+                "img-src": ["'self'", "data:"],
+                "font-src": ["'self'"],
+                "frame-src": ["https://www.youtube.com"], // videos del tutorial
+                "frame-ancestors": ["'none'"], // anti-clickjacking (ZAP 10020)
+                "form-action": ["'self'"],
+                "object-src": ["'none'"],
+                "base-uri": ["'none'"], // ASVS V3.4.3
+                // la instancia es HTTP local: no forzar https en subrecursos
+                "upgrade-insecure-requests": null
+            }
+        },
+        crossOriginEmbedderPolicy: false, // los iframes de YouTube no envian CORP
+        frameguard: { action: "deny" },
+        referrerPolicy: { policy: "no-referrer" }
+    }));
+    app.use((req, res, next) => {
+        // ZAP 10063: deshabilitar APIs del navegador que la app no usa
+        res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
+        next();
+    });
+
     app.use(favicon(__dirname + "/app/assets/favicon.ico"));
 
     // Express middleware to populate "req.body" so we can access POST variables
@@ -82,22 +112,15 @@ MongoClient.connect(db, (err, db) => {
         secret: cookieSecret,
         // Both mandatory in Express v4
         saveUninitialized: true,
-        resave: true
-        /*
-        // Fix for A5 - Security MisConfig
-        // Use generic cookie name
-        key: "sessionId",
-        */
-
-        /*
-        // Fix for A3 - XSS
-        // TODO: Add "maxAge"
+        resave: true,
+        // Correccion T-SES-01: nombre generico (no delata Express) y cookie endurecida
+        name: "sessionId",
         cookie: {
-            httpOnly: true
-            // Remember to start an HTTPS server to get this working
-            // secure: true
+            httpOnly: true,
+            sameSite: "lax", // ZAP 10054; mitiga parcialmente CSRF entre sitios
+            secure: process.env.COOKIE_SECURE === "true", // true detras de HTTPS
+            maxAge: 30 * 60 * 1000 // 30 minutos
         }
-        */
 
     }));
 

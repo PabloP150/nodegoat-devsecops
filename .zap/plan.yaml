@@ -48,7 +48,7 @@ jobs:
         newRisk: False Positive
         url: .*/tutorial.*
         urlRegex: true
-      # EXC-DAST-02 riesgo aceptado: CSP con 'unsafe-inline' (13 scripts inline) | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+      # EXC-DAST-02 riesgo aceptado: CSP style-src 'unsafe-inline' por atributos style= del tutorial (script-src es 'self') | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
       - ruleId: 10055
         newRisk: Low
   # Fail closed: si ZAP no logra iniciar sesion, /dashboard responde 302 y el plan falla
