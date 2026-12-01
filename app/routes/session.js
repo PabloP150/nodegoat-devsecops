@@ -25,7 +25,9 @@ function SessionHandler(db) {
     this.isAdminUserMiddleware = (req, res, next) => {
         if (req.session.userId) {
             return userDAO.getUserById(req.session.userId, (err, user) => {
-               return user && user.isAdmin ? next() : res.redirect("/login");
+               // Usuario autenticado pero sin rol de administrador: 403 (no se oculta tras un redirect)
+               if (err) return next(err);
+               return user && user.isAdmin ? next() : res.status(403).send("Acceso denegado");
             });
         }
         console.log("redirecting to login");
