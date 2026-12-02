@@ -27,18 +27,12 @@ function ContributionsHandler(db) {
 
     this.handleContributionsUpdate = (req, res, next) => {
 
-        /*jslint evil: true */
-        // Insecure use of eval() to parse inputs
-        const preTax = eval(req.body.preTax);
-        const afterTax = eval(req.body.afterTax);
-        const roth = eval(req.body.roth);
-
-        /*
-        //Fix for A1 -1 SSJS Injection attacks - uses alternate method to eval
-        const preTax = parseInt(req.body.preTax);
-        const afterTax = parseInt(req.body.afterTax);
-        const roth = parseInt(req.body.roth);
-        */
+        // Correccion A05:2025 Injection (SSJS, CWE-95): nunca eval() sobre entrada del usuario.
+        // Solo se aceptan enteros de 1 a 2 digitos; cualquier otra cosa es NaN y la valida abajo.
+        const aEntero = (valor) => /^\d{1,2}$/.test(String(valor)) ? parseInt(valor, 10) : NaN;
+        const preTax = aEntero(req.body.preTax);
+        const afterTax = aEntero(req.body.afterTax);
+        const roth = aEntero(req.body.roth);
         const {
             userId
         } = req.session;
