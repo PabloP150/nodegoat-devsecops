@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph NAV["Navegador del usuario (no confiable)"]
+    UI["Páginas HTML renderizadas en el servidor<br/>7 librerías JS y CSS vendorizadas, fuera del SBOM<br/>(jQuery 3.7.1, Bootstrap 3.4.1 EOL y otras)"]
+  end
+  subgraph HOST["Host Docker: Mac del equipo (local) o runner ubuntu-24.04 (job dast)"]
+    subgraph WEB["Contenedor web: node 24.23.0-alpine3.24, USER 1000, read_only"]
+      MW["server.js - Express 4.22.3<br/>helmet 8.3.0 (CSP, X-Frame-Options, nosniff) + Permissions-Policy,<br/>body-parser 1.20.9 (json acepta objetos),<br/>express-session 1.19.0 (MemoryStore, cookie sessionId<br/>HttpOnly, SameSite=Lax, 30 min), express.static app/assets"]
+      RT["app/routes/index.js<br/>isLoggedIn en rutas privadas<br/>isAdmin en /benefits (403)"]
+      H["Handlers: session, profile, contributions,<br/>allocations (userId de la sesión), benefits, memos,<br/>research, learn (lista blanca), tutorial, error"]
+      V["Vistas swig 1.4.2 vía consolidate 0.14.5<br/>autoescape true; memos con marked 4.3.0 sanitize"]
+      D["DAOs app/data: user, profile, contributions,<br/>allocations, benefits, memos<br/>driver mongodb 3.7.4"]
+      CFG["config/ (env/all.js según NODE_ENV)<br/>SESSION_SECRET y MONGODB_URI por entorno"]
+    end
+    subgraph DATA["Red datos (internal: true)"]
+      M[("MongoDB 8.0.38 por digest<br/>BD nodegoat: users, allocations, contributions,<br/>memos, counters")]
+      SEED["seed: misma imagen<br/>artifacts/db-reset.js, una sola ejecución"]
+    end
+  end
+  YH["finance.yahoo.com<br/>/quote/SIMBOLO"]
+  KH["www.khanacademy.org<br/>recurso ira"]
+  UI -- "HTTP 127.0.0.1:4000" --> MW
+  CFG --> MW
+  MW --> RT
+  RT --> H
+  H --> V
+  H --> D
+  D -- "MongoDB wire 27017, sin TLS ni autenticación" --> M
+  SEED -- "drop + insert de usuarios semilla" --> M
+  H -- "needle 3.5.0, HTTPS GET, base fija,<br/>timeouts de 5 s; respuesta text/plain" --> YH
+  H -. "302 Location desde mapa fijo" .-> UI
+  UI -. "el navegador sigue la redirección" .-> KH

@@ -1,0 +1,56 @@
+flowchart LR
+  subgraph REGS["Registros externos: cadena de suministro"]
+    DH["Docker Hub y GHCR<br/>herramientas, base y mongo por digest"]
+    NPM["registry.npmjs.org<br/>npm ci --ignore-scripts con lockfile"]
+    ACT["Acciones de GitHub<br/>fijadas por SHA"]
+  end
+  subgraph GH["GitHub: PabloP150/nodegoat-devsecops"]
+    EV["Eventos: PR hacia main, push a main,<br/>cron 07:00 UTC, workflow_dispatch"]
+    subgraph GHA["GitHub Actions devsecops.yml, runners ubuntu-24.04, permissions contents read"]
+      SEC["secretos<br/>gitleaks"]
+      SAST["sast<br/>semgrep --test y scan"]
+      SCA["sca<br/>Syft SBOM, Grype + VEX,<br/>KEV, licencias"]
+      PRU["pruebas<br/>jshint"]
+      BUILD["build<br/>docker build + SBOM de imagen"]
+      IAC["iac<br/>hadolint, Checkov, KICS, Trivy config e imagen,<br/>Grype imagen, KEV app y mongo, excepciones"]
+      DAST["dast<br/>compose efímero, 34 regresiones curl,<br/>ZAP baseline, ZAP AF autenticado,<br/>secretos fuera de los logs"]
+      PUB["publicacion<br/>needs las 7, if always<br/>reporte consolidado"]
+      GATE["gate-final<br/>needs las 7, if always<br/>falla si alguna no es success"]
+    end
+    CS[("Code scanning<br/>SARIF por herramienta")]
+    ART[("Artefactos del run<br/>imagen.tar 1 día, rep-* 7 días,<br/>devsecops-reportes 30 días")]
+    SECR[("GitHub Secrets: vacío<br/>previstos DT_URL, DT_API_KEY,<br/>DD_URL, DD_API_KEY")]
+  end
+  subgraph MAC["Mac del equipo"]
+    RUN["runner self-hosted devsecops-local (online)<br/>job publicar-plataformas, no es gate<br/>publicar.sh de main, pasos del workflow del PR<br/>hoy falla: main sin publicar.sh"]
+    DT[("Dependency-Track<br/>pendiente de levantar")]
+    DD[("DefectDojo<br/>pendiente de levantar")]
+  end
+  DH -- "pull por digest" --> GHA
+  NPM -- "paquetes del lockfile" --> GHA
+  ACT -- "uses por SHA" --> GHA
+  EV --> SEC
+  EV --> SAST
+  EV --> SCA
+  EV --> PRU
+  SEC --> BUILD
+  SAST --> BUILD
+  SCA --> BUILD
+  BUILD -- "imagen.tar" --> ART
+  ART -- "imagen.tar" --> IAC
+  ART -- "imagen.tar" --> DAST
+  SEC -- "SARIF" --> CS
+  SAST -- "SARIF" --> CS
+  SCA -- "SARIF" --> CS
+  IAC -- "SARIF" --> CS
+  PUB -- "devsecops-reportes-SHA" --> ART
+  IAC --> GATE
+  DAST --> GATE
+  PRU --> GATE
+  GATE ~~~ PUB
+  PUB -. "needs: publicacion en success" .-> RUN
+  ART -- "HTTPS, descarga de reportes" --> RUN
+  SECR -- "variables del step" --> RUN
+  RUN -- "POST /api/v1/bom, X-Api-Key" --> DT
+  RUN -- "POST /api/v2/reimport-scan/, Token" --> DD
+  GATE -. "check requerido del PR" .-> EV
