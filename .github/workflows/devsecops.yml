@@ -304,6 +304,11 @@ jobs:
           docker run --rm -v "$PWD:/w" "$IMG_GRYPE" "registry:$MONGO_IMG" -o json=/w/reportes/grype-mongo.json
           bash scripts/kev_gate.sh reportes/grype-imagen.json
           bash scripts/kev_gate.sh reportes/grype-mongo.json
+      - name: GATE Grype imagen (segundo escaner; High/Critical con fix, con VEX)
+        if: ${{ !cancelled() }}
+        run: >
+          docker run --rm -v "$PWD:/w" "$IMG_GRYPE" docker-archive:/w/imagen/nodegoat.tar
+          --vex "/w/$VEX" --fail-on high --only-fixed
       - name: Trivy imagen a SARIF
         if: ${{ always() && hashFiles('reportes/trivy-imagen.json') != '' }}
         run: >
