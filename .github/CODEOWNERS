@@ -1,0 +1,12 @@
+# Revisión obligatoria (protección de main: require_code_owner_reviews).
+# El autor no puede aprobar su propio PR: la aprobación del otro integrante es el gate humano.
+*                        @PabloP150 @Sirk02
+/.github/                @PabloP150 @Sirk02
+/.semgrep/               @PabloP150 @Sirk02
+/.zap/                   @PabloP150 @Sirk02
+/infra/                  @PabloP150 @Sirk02
+/scripts/                @PabloP150 @Sirk02
+/security/               @PabloP150 @Sirk02
+/package.json            @PabloP150 @Sirk02
+/package-lock.json       @PabloP150 @Sirk02
+/server.js               @PabloP150 @Sirk02

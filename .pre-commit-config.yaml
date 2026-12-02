@@ -1,0 +1,13 @@
+# Guardrail local (shift-left, clase 3): los mismos controles del CI antes del commit.
+# Instalar: pipx install pre-commit && pre-commit install
+# Una demostración de gate que necesite saltarlo se hace con "git commit --no-verify" y queda documentada.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-docker
+  - repo: https://github.com/semgrep/pre-commit
+    rev: v1.187.0
+    hooks:
+      - id: semgrep
+        args: ["--config", ".semgrep/reglas", "--severity", "ERROR", "--error", "--metrics=off"]
