@@ -9,13 +9,11 @@ function AllocationsHandler(db) {
     const allocationsDAO = new AllocationsDAO(db);
 
     this.displayAllocations = (req, res, next) => {
-        /*
-        // Fix for A4 Insecure DOR -  take user id from session instead of from URL param
-        const { userId } = req.session;
-        */
+        // Correccion A01:2025 IDOR (CWE-639, T-IDOR-01): el usuario se toma de la SESION, no del URL.
+        // /allocations/:userId se mantiene por compatibilidad, pero el parametro se ignora.
         const {
             userId
-        } = req.params;
+        } = req.session;
         const {
             threshold
         } = req.query;
