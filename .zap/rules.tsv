@@ -1,15 +1,15 @@
 10010	FAIL	(Cookie No HttpOnly Flag) hoy pasa: express-session pone HttpOnly; FAIL evita regresiones
 10035	FAIL	(Strict-Transport-Security Header) solo se dispara con HTTPS; FAIL para cuando haya TLS (clase 6)
-10038	WARN	(CSP Header Not Set) pasa a FAIL en PR fix/cabeceras (helmet)
-10020	WARN	(Anti-clickjacking Header) pasa a FAIL en PR fix/cabeceras
-10021	WARN	(X-Content-Type-Options Header Missing) pasa a FAIL en PR fix/cabeceras
-10037	WARN	(X-Powered-By) pasa a FAIL en PR fix/cabeceras (app.disable x-powered-by)
-10063	WARN	(Permissions Policy Header Not Set) pasa a FAIL en PR fix/cabeceras
-10054	WARN	(Cookie without SameSite) pasa a FAIL en PR fix/cabeceras (cookie sameSite=lax)
-10028	WARN	(Off-site Redirect /learn?url=) pasa a FAIL en PR fix/open-redirect
+10038	FAIL	(CSP Header Not Set) corregido en PR fix/cabeceras: FAIL evita regresiones
+10020	FAIL	(Anti-clickjacking Header) corregido en PR fix/cabeceras: FAIL evita regresiones
+10021	FAIL	(X-Content-Type-Options Header Missing) corregido en PR fix/cabeceras: FAIL evita regresiones
+10037	FAIL	(X-Powered-By) corregido en PR fix/cabeceras: FAIL evita regresiones
+10063	FAIL	(Permissions Policy Header Not Set) corregido en PR fix/cabeceras: FAIL evita regresiones
+10054	FAIL	(Cookie without SameSite) corregido en PR fix/cabeceras: FAIL evita regresiones
+10028	FAIL	(Off-site Redirect /learn) corregido en PR fix/web (lista blanca): FAIL evita regresiones
 90022	WARN	(Application Error Disclosure /allocations?threshold) pasa a FAIL en PR fix/nosqli si el handler de error se corrige
 10003	WARN	(Vulnerable JS Library: jQuery 1.10.2/Bootstrap 3.0.0 vendorizados) FAIL si se actualizan; si no, EXC-DAST-03 en plan.yaml
-10055	WARN	(CSP mal definida) unsafe-inline necesario por 13 scripts inline: riesgo aceptado EXC-DAST-02 Aprobó: Sirk02, issue #1 Vence: 2027-03-31
+10055	WARN	(CSP style-src con unsafe-inline) atributos style= en paginas del tutorial: riesgo aceptado EXC-DAST-02 Aprobó: Sirk02, issue #1 Vence: 2027-03-31
 10202	WARN	(Absence of Anti-CSRF Tokens) CSRF fuera de alcance (rompe login de ZAP y 3 plantillas) EXC-DAST-04 Aprobó: Sirk02, issue #1 Vence: 2027-03-31
 90004	WARN	(Spectre site isolation COEP/COOP/CORP) buena practica; solo avisa
 10017	WARN	(Cross-Domain JS Include livereload) desaparece con NODE_ENV=production
