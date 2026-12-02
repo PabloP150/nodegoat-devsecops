@@ -96,3 +96,10 @@ const AllocationsDAO = function(db){
 };
 
 module.exports.AllocationsDAO = AllocationsDAO;
+
+// DEMO de gate SAST (NO FUSIONAR): consulta con $where armada con texto del usuario.
+// La regla propia ng-mongo-where debe bloquear este PR.
+AllocationsDAO.prototype.buscarPorNotaInsegura = function (db, req, callback) {
+    "use strict";
+    return db.collection("allocations").find({ $where: `this.note == '${req.query.nota}'` }).toArray(callback);
+};
