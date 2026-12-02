@@ -1,0 +1,22 @@
+jobs:
+  a:
+    steps:
+      - name: gate
+        # ruleid: gha-gate-silenciado
+        run: semgrep scan --error || true
+      - name: gate2
+        # ruleid: gha-gate-silenciado
+        continue-on-error: true
+        run: grype sbom:x --fail-on high
+      - name: gate3
+        # ruleid: gha-gate-silenciado
+        run: |
+          echo inicio
+          checkov -d infra || exit 0
+      - name: ok
+        # ok: gha-gate-silenciado
+        run: grype sbom:x --fail-on high --only-fixed
+      - name: ok2
+        # ok: gha-gate-silenciado
+        continue-on-error: false
+        run: echo hola

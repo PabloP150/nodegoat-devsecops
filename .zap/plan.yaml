@@ -1,0 +1,120 @@
+# ZAP Automation Framework: escaneo AUTENTICADO de NodeGoat (mismo plan en CI y local).
+# CI:    docker run --rm --network host --user root --shm-size=2g -v "$GITHUB_WORKSPACE:/zap/wrk:rw" \
+#          -e ZAP_TARGET -e ZAP_AUTH_USER -e ZAP_AUTH_PASS <IMG_ZAP> zap.sh -cmd -autorun /zap/wrk/.zap/plan.yaml
+# Local: igual, con ZAP_TARGET=http://host.docker.internal:4000 (o la red de compose: http://web:4000)
+# Credenciales: usuario creado por corrida (scripts/crear_usuario_zap.sh); nunca en el repo.
+env:
+  contexts:
+    - name: nodegoat
+      urls:
+        - http://web:4000
+      includePaths:
+        - http://web:4000.*
+      excludePaths:
+        - .*/logout.*              # cerraria la sesion a mitad del escaneo
+        - .*/signup.*              # el spider no debe crear su propia sesion (si no, el test de auth no prueba nada)
+        - .*/research.*            # SSRF: el escaneo no debe disparar peticiones salientes desde el runner
+      authentication:
+        method: form
+        parameters:
+          loginPageUrl: http://web:4000/login
+          loginRequestUrl: http://web:4000/login
+          loginRequestBody: userName={%username%}&password={%password%}&_csrf=
+        verification:
+          method: poll
+          pollUrl: http://web:4000/dashboard
+          pollFrequency: 60
+          pollUnits: requests
+          loggedInRegex: \Qhref="/logout"\E
+          loggedOutRegex: \QRedirecting to /login\E
+      sessionManagement:
+        method: cookie
+      users:
+        - name: usuario-ci
+          credentials:
+            username: ${ZAP_AUTH_USER}
+            password: ${ZAP_AUTH_PASS}
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  # Excepciones DAST (cada una con Aprobo/Vence; las revisa scripts/verificar_excepciones.sh)
+  - type: alertFilter
+    alertFilters:
+      # EXC-DAST-01 FP: /tutorial muestra SQL de ejemplo como texto | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+      - ruleId: 10099
+        newRisk: False Positive
+        url: .*/tutorial.*
+        urlRegex: true
+      # EXC-DAST-02 riesgo aceptado: CSP con 'unsafe-inline' (13 scripts inline) | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+      - ruleId: 10055
+        newRisk: Low
+  # Fail closed: si ZAP no logra iniciar sesion, /dashboard responde 302 y el plan falla
+  - type: requestor
+    parameters:
+      user: usuario-ci
+    requests:
+      - url: http://web:4000/dashboard
+        method: GET
+        responseCode: 200
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+      scanOnlyInScope: true
+  - type: spider
+    parameters:
+      context: nodegoat
+      user: usuario-ci
+      maxDuration: 2
+    tests:
+      - name: spider autenticado alcanzo paginas privadas
+        type: stats
+        statistic: automation.spider.urls.added
+        operator: ">="
+        value: 15
+        onFail: error
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: activeScan
+    parameters:
+      context: nodegoat
+      user: usuario-ci
+      maxRuleDurationInMins: 2
+      maxScanDurationInMins: 6
+    policyDefinition:
+      defaultStrength: low
+      defaultThreshold: "off"
+      rules:
+        - id: 90019                # Server Side Code Injection (eval en /contributions)
+          threshold: medium
+        - id: 40012                # XSS reflejado
+          threshold: medium
+        - id: 40014                # XSS persistente (memos)
+          threshold: medium
+        - id: 20019                # External Redirect (/learn?url=)
+          threshold: medium
+  - type: report
+    parameters:
+      template: traditional-xml
+      reportDir: /zap/wrk/reportes
+      reportFile: zap-af-autenticado.xml
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/reportes
+      reportFile: zap-af-autenticado.json
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk/reportes
+      reportFile: zap-af-autenticado.html
+  - type: exitStatus
+    parameters:
+      errorLevel: Medium
+      warnLevel: Low
+      okExitValue: 0
+      warnExitValue: 0
+      errorExitValue: 1

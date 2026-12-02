@@ -1,0 +1,17 @@
+rules:
+  - id: gha-accion-sin-sha
+    languages: [yaml]
+    severity: ERROR
+    message: >-
+      Accion de GitHub referenciada por etiqueta/rama ($ACCION) y no por SHA de 40
+      caracteres: un tag movido ejecuta codigo ajeno con el token del CI (caso
+      tj-actions/changed-files, 2025). Usa owner/repo@<sha40> # vX.Y.Z.
+    metadata:
+      cwe: "CWE-829: Inclusion of Functionality from Untrusted Control Sphere"
+      owasp: "A03:2025 - Software Supply Chain Failures"
+      confidence: HIGH
+    patterns:
+      - pattern: "uses: $ACCION"
+      - metavariable-regex:
+          metavariable: $ACCION
+          regex: ^(?!\./)(?!docker://)[^@\s]+@(?![0-9a-f]{40}$)\S+$

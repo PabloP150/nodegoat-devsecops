@@ -1,0 +1,31 @@
+rules:
+  - id: ng-open-redirect
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      res.redirect() con un destino controlado por el usuario: open redirect
+      (phishing con el dominio de la app). Usa un mapa clave->URL permitido o una
+      ruta interna fija.
+    metadata:
+      cwe: "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"
+      owasp: "A01:2025 - Broken Access Control"
+      confidence: HIGH
+      amenaza: T-RED-01
+    pattern-sources:
+      - pattern-either:
+          - pattern: $REQ.query
+          - pattern: $REQ.body
+          - pattern: $REQ.params
+    pattern-sanitizers:
+      - patterns:
+          - pattern: $MAP[$K]
+          - metavariable-regex:
+              metavariable: $MAP
+              regex: (?i).*(permitid|allow|whitelist|lista).*
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.redirect($URL)
+              - pattern: $RES.redirect($CODE, $URL)
+          - focus-metavariable: $URL

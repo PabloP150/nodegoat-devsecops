@@ -29,3 +29,13 @@ test/e2e/videos/
 
 # ignore Snyk Code scanner files
 .dccache
+
+# DevSecOps: nada de secretos ni artefactos de escaneo en el repo
+.env
+.env.*
+*.key
+*.pem
+*.hprof
+*.tar
+reportes/
+imagen/

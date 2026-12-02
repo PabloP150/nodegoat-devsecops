@@ -1,0 +1,67 @@
+# Despliegue local/CI de NodeGoat (mismo archivo en `make run` y en el job dast).
+# Uso: SESSION_SECRET=$(openssl rand -hex 32) NODEGOAT_IMAGE=nodegoat:local docker compose -f infra/docker-compose.yml up -d --wait
+name: nodegoat
+services:
+  mongo:
+    image: mongo:4.4.29@sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0
+    user: "999:999"
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [mongo-data:/data/db]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [datos]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  # Excepcion EXC-IAC-01 (KICS 'Healthcheck Not Set'): seed es un job de una sola ejecucion (restart no);
+  # su exito lo verifica depends_on: service_completed_successfully. | Aprobó: Sirk02, issue #1 | Vence: 2027-03-31
+  # kics-scan ignore-block
+  seed:
+    image: ${NODEGOAT_IMAGE:-nodegoat:local}
+    command: ["node", "artifacts/db-reset.js"]
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [datos]
+    depends_on:
+      mongo: { condition: service_healthy }
+    restart: "no"
+  web:
+    image: ${NODEGOAT_IMAGE:-nodegoat:local}
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+      SESSION_SECRET: ${SESSION_SECRET:?definir SESSION_SECRET fuera del repo}
+    ports: ["127.0.0.1:${NG_PORT:-4000}:4000"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [datos, web]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    restart: unless-stopped
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:4000/login', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+networks:
+  datos: { internal: true }
+  web: {}
+volumes:
+  mongo-data: {}

@@ -1,0 +1,19 @@
+rules:
+  - id: gha-gate-silenciado
+    languages: [yaml]
+    severity: ERROR
+    message: >-
+      Gate silenciado en el workflow (continue-on-error o '|| true'): el control
+      deja de bloquear y pasa a ser solo informativo. Usa if: always() solo en los
+      pasos de subida de reportes.
+    metadata:
+      cwe: "CWE-693: Protection Mechanism Failure"
+      owasp: "A08:2025 - Software or Data Integrity Failures (verificar)"
+      confidence: HIGH
+    pattern-either:
+      - pattern: "continue-on-error: true"
+      - patterns:
+          - pattern: "run: $CMD"
+          - metavariable-regex:
+              metavariable: $CMD
+              regex: (?s).*\|\|\s*(true|:|exit\s+0)\b.*

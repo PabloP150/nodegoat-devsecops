@@ -1,0 +1,41 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/PabloP150/nodegoat-devsecops/security/vex/nodegoat-2026-001",
+  "author": "PabloP150 (proyecto final Seguridad en el Desarrollo)",
+  "timestamp": "2026-12-01T12:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "GHSA-2rq5-699j-x7p6",
+        "aliases": [
+          "CVE-2023-25345"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:npm/swig@1.4.2"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "Plantillas estaticas en app/views; ninguna ruta renderiza contenido del usuario como plantilla. Aprobó: Sirk02, issue #1 | Vence: 2027-03-31"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-25345",
+        "aliases": [
+          "GHSA-2rq5-699j-x7p6"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:npm/swig@1.4.2"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "Mismo analisis (identificador CVE para Trivy). Aprobó: Sirk02, issue #1 | Vence: 2027-03-31"
+    }
+  ]
+}
